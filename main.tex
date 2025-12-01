@@ -1,0 +1,258 @@
+\documentclass[
+	oneside,		% Einseitiger Druck.
+	12pt,			% Schriftgroesse
+	parskip=half,	% Halbe Zeile Abstand zwischen Absätzen.
+	headsepline,	% Linie nach Kopfzeile.
+	footsepline,	% Linie vor Fusszeile.
+	abstract=true	    % Abstract Überschriften
+]{scrreprt}
+
+\newcommand{\titel}{Analyse von BIOS- und UEFI-Boot-Prozessen unter Berücksichtigung von Sicherheitsaspekten}
+%bei unterschiedlichen Titeln
+%\newcommand{\titel}{In der Regel haben wir einen zweizeiligen
+% Bachelorthesistitel}
+\newcommand{\martrikelnr}{3474835}
+\newcommand{\kurs}{TIS23}
+\newcommand{\datumAbgabe}{\today}
+\newcommand{\studiengang}{Informatik - IT Security}
+\newcommand{\dhbw}{Ravensburg Campus Friedrichshafen}
+\newcommand{\arbeitsart}{Einzelaufgabe}
+\newcommand{\abschluss}{Sichere Unternehmensnetze}
+\input{header}
+
+%========= Additional Preamble (packages not in header.tex) =========
+\usepackage{geometry}
+\geometry{a4paper, left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm, headheight=18pt}
+\usepackage{booktabs} % For professional looking tables
+\usepackage{enumitem} % For custom lists
+\usepackage{scrlayer-scrpage} % KOMA-Script compatible header/footer
+\usepackage{caption} % For better caption control
+\usepackage{tikz} % For diagrams
+\usetikzlibrary{shapes.geometric, arrows}
+
+% Configure hyperref colors (hyperref already loaded in header.tex)
+\hypersetup{colorlinks=true, urlcolor=blue, linkcolor=black}
+
+% Bibliography support
+\usepackage[numbers]{natbib}
+\bibliographystyle{plainnat}
+
+%========= Document Information =========
+\title{\vspace{-2cm}\hrule\vspace{0.5cm}\bfseries\huge \\
+\large Eine wissenschaftliche Abhandlung auf Basis der NIST Special Publication 800-147\vspace{0.5cm}\hrule}
+\author{Security Architect}
+\date{\today}
+
+%========= TikZ Style for Diagram =========
+\tikzstyle{start} = [ellipse, rounded corners, minimum width=3cm, minimum height=1cm,text centered, draw=black, fill=red!30]
+\tikzstyle{process} = [rectangle, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=orange!30]
+\tikzstyle{io} = [trapezium, trapezium left angle=70, trapezium right angle=110, minimum width=3cm, minimum height=1cm, text centered, draw=black, fill=blue!30]
+\tikzstyle{end} = [ellipse, rounded corners, minimum width=3cm, minimum height=1cm,text centered, draw=black, fill=green!30]
+\tikzstyle{arrow} = [thick,->,>=stealth]
+
+%========= Header and Footer Setup (KOMA-Script compatible) =========
+\pagestyle{scrheadings}
+\clearpairofpagestyles
+\ihead{Sichere Unternehmensnetzwerke - Aufgabe 19}
+\cfoot{\pagemark}
+
+%========= Document Body =========
+\begin{document}
+\begin{spacing}{1}
+	\input{deckblatt}
+\end{spacing}
+
+\tableofcontents
+\clearpage
+
+\section{BIOS und UEFI}
+\subsection{Einleitung}
+Die Firmware eines Computersystems, traditionell als Basic Input/Output System (BIOS) oder modern als Unified Extensible Firmware Interface (UEFI) implementiert, bildet das fundamentale Fundament für den Start eines Betriebssystems. Sie ist die erste Software, die nach dem Einschalten des Systems ausgeführt wird, und ist somit für die Initialisierung der gesamten Hardwareplattform verantwortlich. Aufgrund dieser privilegierten Position stellt die Firmware ein äußerst attraktives Ziel für Angreifer dar. Eine Kompromittierung auf dieser Ebene kann die Integrität des gesamten Systems untergraben, da sich bösartiger Code außerhalb der Sicht- und Kontrollmechanismen des Betriebssystems einnisten kann.
+
+Dieses Kapitel liefert eine detaillierte, wissenschaftliche Analyse und einen Vergleich der beiden Boot-Prozesse, basierend auf den Erkenntnissen und Richtlinien der NIST Special Publication 800-147, "BIOS Protection Guidelines". Ziel ist es, ein tiefgehendes Verständnis für die Funktionsweise, die architektonischen Unterschiede und insbesondere die sicherheitstechnischen Implikationen beider Ansätze zu schaffen.
+
+\subsection{Der konventionelle BIOS-Boot-Prozess}
+Der traditionelle BIOS-Startvorgang ist ein sequenzieller und monolithischer Prozess, der seit den Anfängen der IBM-PC-Architektur weitgehend unverändert geblieben ist. Sein Ablauf ist in Abbildung \ref{fig:ConBios} dargestellt und wird im weiteren Verlauf erklärt:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{ConventionalBios.png}
+    \caption{Abblauf des Konventionellen BIOS \cite{NIST:SP800-147}}
+    \label{fig:ConBios}
+\end{figure}
+
+\begin{enumerate}[label=\arabic*), leftmargin=*]
+    \item \textbf{Power-On-Self-Test (POST):} Unmittelbar nach dem Einschalten des Systems beginnt die CPU mit der Ausführung des BIOS-Codes, der in einem nichtflüchtigen Flash-Speicher (oft als SPI-Flash bezeichnet) auf dem Motherboard gespeichert ist. Die erste Phase ist der POST, in dem grundlegende Hardwarekomponenten wie CPU, Arbeitsspeicher (DRAM) und Chipsatz auf ihre grundlegende Funktionsfähigkeit überprüft und initialisiert werden. Fehler in dieser frühen Phase werden oft durch eine Serie von Pieptönen signalisiert, da die Grafikausgabe noch nicht initialisiert ist.
+    
+    \item \textbf{BIOS Boot Block (BBB) und Root of Trust:} In vielen Implementierungen ist der erste Code, der ausgeführt wird, der sogenannte "BIOS Boot Block". Dieser Codeblock ist oft schreibgeschützt und dient als Vertrauensanker (Core Root of Trust for Measurement, CRTM). Seine primäre Aufgabe ist es, die Integrität des restlichen BIOS-Codes zu verifizieren, typischerweise durch eine kryptographische Hash-Prüfung, bevor dieser ausgeführt wird. Dies stellt einen ersten, rudimentären Schutz gegen unautorisierte Modifikationen der Firmware dar.
+    
+    \item \textbf{Initialisierung von Peripheriegeräten und Option ROMs:} Nach der grundlegenden Systeminitialisierung durchsucht das BIOS den Bus nach weiteren Geräten wie Grafikkarten, Netzwerkadaptern oder Speichercontrollern. Viele dieser Geräte bringen ihre eigene Firmware in Form von "{Option ROMs}" mit. Das BIOS lädt diese Option ROMs in den Arbeitsspeicher und führt sie aus. Dadurch wird die Funktionalität des Systems erweitert, beispielsweise um die Grafikausgabe zu initialisieren oder die Fähigkeit zum Netzwerk-Boot (Preboot Execution Environment, PXE) bereitzustellen.
+    
+    \item \textbf{Auswahl des Boot-Mediums und Laden des Master Boot Record (MBR):} Das BIOS greift auf die im CMOS-Speicher hinterlegte Boot-Reihenfolge zu und durchsucht die konfigurierten Geräte (z.B. Festplatten, USB-Laufwerke) nach einem bootfähigen Sektor. Bei Festplatten ist dies der Master Boot Record (MBR), der sich im ersten Sektor (512 Bytes) des Laufwerks befindet. Der MBR enthält sowohl eine Partitionstabelle als auch den initialen Code des Bootloaders. Das BIOS lädt diesen Code in den Arbeitsspeicher an eine feste Adresse (0x7C00) und übergibt die Ausführungskontrolle an ihn.
+    
+    \item \textbf{Übergabe an das Betriebssystem:} Ab diesem Punkt ist die Rolle des BIOS im aktiven Boot-Prozess beendet. Der MBR-Code lädt die nächste Stufe des Bootloaders, der wiederum den Kernel des Betriebssystems startet. Parallel dazu richtet das BIOS jedoch wichtige Laufzeitdienste ein, insbesondere die Handler für den System Management Mode (SMM). Der SMM ist ein hochprivilegierter Ausführungsmodus der CPU, der für das Betriebssystem transparent ist und für Systemmanagementaufgaben wie Energieverwaltung oder Hardware-Emulation verwendet wird.
+\end{enumerate}
+
+Ein wesentliches architektonisches Merkmal des BIOS ist seine Abhängigkeit vom 16-Bit-Real-Mode der x86-CPU, was den adressierbaren Speicher auf 1 MB beschränkt und moderne Programmierpraktiken erschwert \cite[vgl.][]{NIST:SP800-147}.
+
+\subsection{Der moderne UEFI-Boot-Prozess}
+UEFI wurde als Nachfolger des BIOS konzipiert, um dessen architektonische Beschränkungen zu überwinden. Es bietet einen flexibleren, modulareren und sichereren Ansatz für den Systemstart. Der Prozess ist in klar definierte Phasen unterteilt und in Abbildung \ref{fig:Uefi} dargestellt:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{UEFI.png}
+    \caption{UEFI-Boot-Prozess \cite{NIST:SP800-147}}
+    \label{fig:Uefi}
+\end{figure}
+\begin{enumerate}[label=\arabic*), leftmargin=*]
+    \item \textbf{Security (SEC) Phase:} Dies ist die allererste Phase nach dem Einschalten. Ein kleiner, in der Regel unveränderlicher Codeblock, der als Root of Trust des Systems dient, wird ausgeführt. Seine Hauptaufgabe besteht darin, die kryptographische Signatur der nachfolgenden PEI-Phase zu überprüfen, eine minimale temporäre Speicherumgebung einzurichten und die Kontrolle an die PEI-Phase zu übergeben.
+    
+    \item \textbf{Pre-EFI Initialization (PEI) Phase:} In dieser Phase werden die wesentlichen Systemkomponenten wie CPU, Chipsatz und Arbeitsspeicher initialisiert. Die PEI-Phase ist dafür verantwortlich, das System in einen Zustand zu versetzen, der die Ausführung der komplexeren Treiber in der nächsten Phase ermöglicht.
+    
+    \item \textbf{Driver Execution Environment (DXE) Phase:} Die DXE-Phase ist das Kernstück des UEFI-Boot-Prozesses. Hier wird der Großteil der Systeminitialisierung durchgeführt. Die Firmware lädt und führt eine Vielzahl von Treibern (DXE-Treiber) aus, die für die Initialisierung der verschiedenen Hardwarekomponenten (Grafik, Netzwerk, Speicher) und die Bereitstellung von standardisierten Schnittstellen, den sogenannten Boot Services und Runtime Services, verantwortlich sind.
+    
+    \item \textbf{Boot Device Selection (BDS) Phase:} Nachdem die DXE-Treiber die Hardware initialisiert haben, übernimmt die BDS-Phase die Steuerung. Sie liest die Boot-Variablen aus dem NVRAM (nichtflüchtiger Speicher), initialisiert Konsolengeräte (Tastatur, Bildschirm) und lädt den im UEFI definierten Bootloader. Anstelle des MBR nutzt UEFI die modernere GUID Partition Table (GPT), die robustere Partitionierungsschemata und größere Laufwerkskapazitäten ermöglicht. Der Bootloader ist eine reguläre EFI-Applikation, die von einem FAT32-formatierten EFI System Partition (ESP) geladen wird.
+    
+    \item \textbf{Transient System Load (TSL) und Run Time (RT) Phase:} In der TSL-Phase ist der UEFI-Bootloader aktiv und lädt den Kernel des Betriebssystems. Bevor der Kernel die Kontrolle übernimmt, ruft er die UEFI-Funktion `ExitBootServices()` auf. Dies beendet alle Boot Services und gibt die von ihnen belegten Speicherressourcen frei. Das System tritt nun in die Run Time Phase ein. Bestimmte UEFI-Dienste, die sogenannten Runtime Services, bleiben jedoch für das Betriebssystem verfügbar (z.B. für die Aktualisierung der Firmware oder das Auslesen von Systemvariablen).
+\end{enumerate}
+
+Der gesamte UEFI-Prozess wird im 32-Bit- oder 64-Bit-Protected-Mode ausgeführt, was einen direkten Zugriff auf den gesamten Systemspeicher ermöglicht und eine modernere, C-basierte Entwicklungsumgebung bietet. Ein zentrales Sicherheitsmerkmal ist \textbf{Secure Boot}, das sicherstellt, dass nur kryptographisch signierte Bootloader und Betriebssystemkerne geladen werden können \cite{NIST:SP800-147}.
+
+\subsection{Detaillierte Gegenüberstellung und Analyse der Unterschiede}
+Die Unterschiede zwischen BIOS und UEFI sind fundamental und haben weitreichende Konsequenzen für Sicherheit, Flexibilität und Leistung.
+
+\begin{table}[H]
+    \centering
+    \caption{Vergleich der Merkmale von BIOS und UEFI}
+    \label{tab:vergleich}
+    \begin{tabular}{p{0.25\textwidth} p{0.35\textwidth} p{0.35\textwidth}}
+        \toprule
+        \textbf{Merkmal} & \textbf{Konventionelles BIOS} & \textbf{UEFI} \\
+        \midrule
+        \textbf{Architektur} & Monolithisch und prozedural, Code und Daten eng gekoppelt. & Modular und ereignisbasiert, klare Trennung in Phasen (SEC, PEI, DXE, etc.) und standardisierte Treiber. \\
+        \addlinespace
+        \textbf{CPU-Modus} & Hauptsächlich 16-Bit-Real-Mode mit 1-MB-Speicherlimit. & 32-Bit- oder 64-Bit-Protected-Mode mit vollem Zugriff auf den Systemspeicher. \\
+        \addlinespace
+        \textbf{Programmiersprache} & Primär x86-Assembler. & Primär C, was die Entwicklung und Wartung vereinfacht. \\
+        \addlinespace
+        \textbf{Boot-Mechanismus} & Master Boot Record (MBR) auf bootfähigen Medien. Anfällig für Boot-Sektor-Viren. & EFI-Applikationen, die von einer GUID Partition Table (GPT) verwalteten EFI System Partition (ESP) geladen werden. \\
+        \addlinespace
+        \textbf{Sicherheitsfunktionen} & Begrenzt, oft nur eine einfache Integritätsprüfung des BIOS-Codes durch den Boot Block. Kein Mechanismus zur Verifizierung des Bootloaders. & Integrierte Sicherheitsarchitektur, insbesondere \textbf{Secure Boot}, das die kryptographische Signatur von Bootloadern und Treibern überprüft und so das Laden von nicht autorisiertem Code verhindert. \\
+        \addlinespace
+        \textbf{Benutzeroberfläche} & Textbasiertes Setup-Programm mit reiner Tastaturbedienung. & Grafische Benutzeroberfläche mit Mausunterstützung, erweiterte Diagnose- und Konfigurationsmöglichkeiten. \\
+        \addlinespace
+        \textbf{Netzwerkfunktionen} & Abhängig von herstellerspezifischen Option ROMs (PXE). & Kann einen vollständigen, vom Betriebssystem unabhängigen Netzwerkstack (inkl. TCP/IP) nativ integrieren, was Fernwartung und -diagnose vor dem OS-Start ermöglicht. \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsubsection{Sicherheitstechnische Implikationen}
+Der bedeutendste Unterschied liegt im Sicherheitskonzept. Das traditionelle BIOS bietet nur minimale Schutzmechanismen. Angreifer können den MBR manipulieren (Bootkits) oder bösartige Option ROMs einschleusen, um die Kontrolle über das System zu erlangen, bevor das Betriebssystem oder jegliche Sicherheitssoftware geladen wird.
+
+UEFI adressiert diese Schwachstellen proaktiv. Der Secure-Boot-Prozess etabliert eine "Chain of Trust" (Vertrauenskette). Die Firmware selbst enthält eine Datenbank mit öffentlichen Schlüsseln und Signaturen von vertrauenswürdigen Herstellern (z.B. Microsoft, Canonical). Jeder Bootloader und jeder Treiber muss mit einem korrespondierenden privaten Schlüssel signiert sein. Die UEFI-Firmware verifiziert diese Signatur vor der Ausführung. Jeder Versuch, einen unsignierten oder mit einer ungültigen Signatur versehenen Code zu laden, wird blockiert. Dies stellt einen robusten Schutz gegen Rootkits und andere Malware dar, die den Boot-Prozess kompromittieren wollen.
+
+\subsection{Fazit}
+Die Transition vom konventionellen BIOS zu UEFI markiert einen fundamentalen Fortschritt in der Evolution der PC-Architektur. Während das BIOS ein Relikt aus der 16-Bit-Ära mit erheblichen architektonischen und sicherheitstechnischen Limitierungen ist, bietet UEFI eine moderne, flexible und erweiterbare Firmware-Plattform.
+
+Aus der Perspektive eines Security Architects ist die Einführung von UEFI und insbesondere von Secure Boot von entscheidender Bedeutung. Sie ermöglicht die Etablierung einer gesicherten Vertrauenskette vom Einschalten des Systems bis zum Start des Betriebssystems und schließt damit eine kritische Sicherheitslücke, die von fortgeschrittenen persistenten Bedrohungen (APTs) über Jahre ausgenutzt wurde. Die modulare Architektur und die standardisierten Schnittstellen von UEFI erleichtern zudem die Implementierung weiterer Sicherheitsfunktionen und die sichere Verwaltung der Plattform im gesamten Lebenszyklus.
+
+\section{GRUB}
+\subsection{Einleitung}
+Der GRand Unified Bootloader (GRUB) ist ein Bootloader, der als Brücke zwischen der System-Firmware (BIOS/UEFI) und dem Betriebssystem fungiert. Nachdem die Firmware die grundlegende Hardware-Initialisierung abgeschlossen hat, übergibt sie die Kontrolle an GRUB. Dessen primäre Aufgabe ist es, den Kernel eines Betriebssystems in den Arbeitsspeicher zu laden und zu starten. Dieser Überblick fasst das grundlegende, mehrstufige Konzept von GRUB zusammen.
+
+\subsection{Das mehrstufige Ladekonzept}
+Die Notwendigkeit eines mehrstufigen Ladevorgangs ergibt sich aus der fundamentalen Beschränkung des Master Boot Record (MBR) auf eine Größe von 512 Bytes. Dieser Speicherplatz ist unzureichend für einen Bootloader, der komplexe Aufgaben wie das Interpretieren von Dateisystemen und das Bereitstellen einer interaktiven Benutzeroberfläche bewältigen muss. GRUB löst dieses Problem durch eine Kette von Ladeprogrammen, bei der jede "Stufe" (Stage) die nachfolgende, funktional mächtigere Stufe lädt.
+
+\begin{center}
+\begin{tikzpicture}[node distance=2cm]
+
+\node (start) [start] {BIOS/UEFI};
+\node (proc1) [process, below of=start] {GRUB Stage 1 (im MBR)};
+\node (proc2) [process, below of=proc1] {GRUB Stage 1.5 (optional)};
+\node (proc3) [io, below of=proc2, yshift=-0.5cm] {GRUB Stage 2 (Konfigurationsdatei lesen)};
+\node (end) [end, below of=proc3, yshift=-0.5cm] {Betriebssystem-Kernel};
+
+\draw [arrow] (start) -- node[anchor=west] {... lädt MBR} (proc1);
+\draw [arrow] (proc1) -- node[anchor=west] {... lädt nächsten Sektor} (proc2);
+\draw [arrow] (proc2) -- node[anchor=west] {... lädt Stage 2 via Dateisystem} (proc3);
+\draw [arrow] (proc3) -- node[anchor=west] {... lädt Kernel} (end);
+
+\end{tikzpicture}
+\captionof{figure}{Schematischer Ablauf des mehrstufigen GRUB-Ladevorgangs}
+\end{center}
+
+\subsubsection{Stage 1: Der Initialzünder}
+Dies ist der winzige Code, der direkt im MBR residiert. Seine einzige Aufgabe ist es, die nächste Stufe (Stage 1.5 oder direkt Stage 2) zu lokalisieren und zu laden. Stage 1 hat keine Kenntnis von Dateisystemstrukturen und verlässt sich auf eine hartkodierte Sektoradresse auf dem Datenträger.
+
+\subsubsection{Stage 1.5: Der Vermittler}
+Diese optionale Stufe wird in dem oft ungenutzten Bereich zwischen dem MBR und der ersten Partition installiert. Ihr entscheidender Vorteil ist die Integration eines Dateisystem-Treibers (z.B. für ext4, FAT32). Dies ermöglicht es, Stage 2 über einen Dateipfad (z.B. `/boot/grub/stage2`) zu laden, was den Prozess wesentlich robuster macht als die Verwendung fester Sektoradressen.
+
+\subsubsection{Stage 2: Das Kontrollzentrum}
+Dies ist der eigentliche Bootloader mit vollem Funktionsumfang. Stage 2 ist verantwortlich für:
+\begin{itemize}
+    \item \textbf{Lesen der Konfiguration:} Die Datei `/boot/grub/menu.lst` (bei GRUB Legacy) oder `/boot/grub/grub.cfg` (bei GRUB 2) wird eingelesen.
+    \item \textbf{Anzeigen des Boot-Menüs:} Dem Benutzer wird eine Auswahl der konfigurierten Betriebssysteme präsentiert.
+    \item \textbf{Laden des Kernels:} Nach der Auswahl lädt GRUB den Betriebssystem-Kernel sowie eine eventuell benötigte initiale RAM-Disk (initrd) in den Speicher.
+    \item \textbf{Kontrollübergabe:} Schließlich wird die Ausführung an den geladenen Kernel übergeben, womit der Boot-Prozess von GRUB abgeschlossen ist.
+\end{itemize}
+
+\subsection{Fazit}
+Das mehrstufige Design von GRUB ist eine elegante technische Lösung für die historisch bedingten Platzbeschränkungen des MBR. Es ermöglicht, von einem minimalen Startpunkt aus einen hochflexiblen und leistungsfähigen Bootloader zu starten, der als unverzichtbares Bindeglied zwischen der Hardware-Initialisierung und dem Start moderner Betriebssysteme dient.
+
+\section{Secure Boot}
+Um sicherzustellen, dass während des Startvorgangs eines Computers nur vertrauenswürdige Software ausgeführt wird, verwenden moderne Systeme das UEFI-Feature Sicherer Start (Secure Boot). Der Mechanismus des sicheren Starts wird in folgendem Unterkapitel beschrieben. Ebenso werden die Risiken und Schwachstellen des Sicheren Starts anhand der entsprechenden CVE-Einträge analysiert. Insbesondere wird auf die Boot Hole Schwachstelle im GRUB2 Bootloader eingegangen.
+\subsection{Secure Boot Mechanism}
+\subsubsection{Die Vertrauenskette}
+Das Kernprinzip von Secure Boot ist die Etablierung einer unveränderlichen Vertrauenskette (Chain of Trust), deren Ursprung (Root of Trust) die System-Firmware selbst ist. Jedes nachfolgende Glied in dieser Kette wird authentifiziert, bevor seine Ausführung gestattet wird. Diese hierarchische Vertrauensstellung wird durch mehrere Schlüssel-Datenbanken realisiert, die im nicht-flüchtigen Speicher (NVRAM) der Firmware gespeichert sind.
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{SecureBootDatabases.png}
+    \caption{Datenbanken genutzt für sicheren Start}
+    \label{fig:placeholder}
+\end{figure}
+\begin{description}
+    \item[Platform Key (PK)] Dies ist der oberste Schlüssel in der Hierarchie. Er etabliert die Vertrauensbeziehung zwischen dem Plattform-Eigentümer (typischerweise dem OEM) und der Firmware. Der zugehörige private Schlüssel (PK\textsubscript{priv}) wird vom OEM sicher verwahrt und dient ausschließlich zur Signierung von Aktualisierungen des Key Exchange Key (KEK).
+
+    \item[Key Exchange Key (KEK)] Diese Datenbank enthält die öffentlichen Schlüssel von Entitäten (z.B. Betriebssystemanbieter wie Microsoft), die berechtigt sind, die Signaturdatenbanken (`db` und `dbx`) zu modifizieren. Dies entkoppelt die Verwaltung der vertrauenswürdigen Software von der Plattform-Hoheit des OEMs.
+
+    \item[Signature Database (db)] Dies ist die Positivliste (Allow List). Sie enthält eine Sammlung von kryptographischen Hashes und Zertifikaten, die vertrauenswürdige UEFI-Anwendungen, Betriebssystem-Bootloader und UEFI-Treiber repräsentieren. Jede Software, die im Boot-Prozess ausgeführt werden soll, muss entweder direkt in `db` gehasht sein oder mit einem Schlüssel signiert sein, dessen Zertifikat in `db` hinterlegt ist.
+
+    \item[Forbidden Signature Database (dbx)] Dies ist die Negativliste (Block List). Sie enthält die Hashes von bekanntermaßen bösartigen, kompromittierten oder verwundbaren Softwarekomponenten sowie widerrufene Zertifikate. Einträge in dieser Datenbank haben Vorrang vor `db`; eine Komponente, die in `dbx` aufgeführt ist, wird unter allen Umständen blockiert.
+\end{description}
+
+\subsubsection{Der Verifizierungsprozess im Boot-Ablauf}
+Der Boot-Vorgang unter Secure Boot folgt einem strengen, sequenziellen Validierungsprozess, der bei jedem Systemstart durchlaufen wird.
+\begin{figure}
+    \centering
+    \includegraphics[width=1\linewidth]{MSSecureBoot.png}
+    \caption{Sicherer Start in Microsoft Windows Systemen \cite[vgl.][]{MS:SecureBoot}}
+    \label{fig:MSSecureBoot}
+\end{figure}
+\begin{enumerate}
+    \item \textbf{Systemstart und Firmware-Initialisierung:} Nach dem Einschalten des Systems wird die UEFI-Firmware geladen. Da die Firmware der Root of Trust ist, wird ihre eigene Integrität als gegeben vorausgesetzt und durch herstellerspezifische Mechanismen (z.B. Intel Boot Guard) geschützt.
+
+    \item \textbf{Laden der nächsten Komponente:} Die Firmware versucht, die nächste Komponente in der Boot-Sequenz zu laden, typischerweise den Betriebssystem-Bootloader (z.B. den Windows Boot Manager von der EFI System Partition).
+
+    \item \textbf{Kryptographische Verifizierung:} Bevor die Kontrolle an den Bootloader übergeben wird, führt die Secure-Boot-Implementierung in der Firmware folgende Überprüfung durch:
+    \begin{itemize}
+        \item Der Hash der zu ladenden Binärdatei wird berechnet und mit den Einträgen in der \textbf{`dbx`-Datenbank} (Negativliste) verglichen. Bei einer Übereinstimmung wird der Boot-Vorgang sofort und unwiderruflich \textbf{abgebrochen}.
+        \item Ist der Hash nicht in `dbx` vorhanden, wird die digitale Signatur der Binärdatei extrahiert. Diese Signatur wird gegen die Zertifikate und Schlüssel in der \textbf{`db`-Datenbank} (Positivliste) verifiziert.
+    \end{itemize}
+
+    \item \textbf{Entscheidung und Kontrollübergabe:}
+    \begin{itemize}
+        \item \textbf{Erfolgreiche Verifizierung:} Wenn die Signatur gültig ist und einem vertrauenswürdigen Eintrag in `db` entspricht, wird die Komponente als sicher eingestuft. Die Firmware übergibt die Ausführungskontrolle an den Bootloader.
+        \item \textbf{Fehlgeschlagene Verifizierung:} Kann keine gültige Signatur gefunden werden, die einem Eintrag in `db` entspricht, wird die Komponente als nicht vertrauenswürdig eingestuft. Der Ladevorgang wird \textbf{blockiert} und der Boot-Prozess angehalten.
+    \end{itemize}
+
+    \item \textbf{Fortsetzung der Vertrauenskette:} Der nun validierte Bootloader setzt diesen Prozess fort. Er ist dafür verantwortlich, den Betriebssystemkernel zu laden und dessen Signatur auf die gleiche Weise zu überprüfen, bevor er die Kontrolle übergibt. Der Kernel wiederum validiert seine Treiber und kritischen Systemkomponenten. Dieser Prozess stellt sicher, dass die Vertrauenskette von der Hardware bis zum vollständig geladenen Betriebssystem lückenlos ist.
+\end{enumerate}
+
+\subsubsection{Fazit}
+Der UEFI Secure Boot Mechanismus transformiert den Systemstart von einem implizit vertrauenswürdigen in einen explizit und kryptographisch verifizierten Prozess. Durch die Implementierung einer hierarchischen Vertrauenskette, die im Hardware-Hersteller wurzelt, und die strikte Validierung jeder einzelnen Code-Komponente vor deren Ausführung, wird die Angriffsfläche für Malware, die auf die früheste Phase des Systemstarts abzielt, signifikant reduziert. Dies etabliert eine fundamentale Sicherheitsebene und gewährleistet die grundlegende Integrität der Plattform, bevor das Betriebssystem die Kontrolle übernimmt.
+
+\subsection{Risiken}
+\subsection{Boot Hole}
+
+
+\bibliography{Citations}
+\end{document}

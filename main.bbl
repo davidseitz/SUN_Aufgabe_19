@@ -1,0 +1,18 @@
+\begin{thebibliography}{2}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Cooper et~al.(2011)Cooper, Polk, Regenscheid, and Souppaya]{NIST:SP800-147}
+David Cooper, William Polk, Andrew Regenscheid, and Murugiah Souppaya.
+\newblock {BIOS} protection guidelines.
+\newblock Technical Report 800-147, National Institute of Standards and Technology, 4 2011.
+
+\bibitem[Learn(2023)]{MS:SecureBoot}
+Microsoft Learn.
+\newblock Sicherer start, 6 2023.
+\newblock URL \url{https://learn.microsoft.com/de-de/windows-hardware/design/device-experiences/oem-secure-boot?source=recommendations}.
+
+\end{thebibliography}

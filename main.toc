@@ -1,0 +1,23 @@
+\babel@toc {ngerman}{}\relax 
+\contentsline {section}{\numberline {0.1}BIOS und UEFI}{3}{section.0.1}%
+\contentsline {subsection}{\numberline {0.1.1}Einleitung}{3}{subsection.0.1.1}%
+\contentsline {subsection}{\numberline {0.1.2}Der konventionelle BIOS-Boot-Prozess}{3}{subsection.0.1.2}%
+\contentsline {subsection}{\numberline {0.1.3}Der moderne UEFI-Boot-Prozess}{5}{subsection.0.1.3}%
+\contentsline {subsection}{\numberline {0.1.4}Detaillierte Gegenüberstellung und Analyse der Unterschiede}{7}{subsection.0.1.4}%
+\contentsline {subsubsection}{\nonumberline Sicherheitstechnische Implikationen}{9}{subsubsection*.6}%
+\contentsline {subsection}{\numberline {0.1.5}Fazit}{9}{subsection.0.1.5}%
+\contentsline {section}{\numberline {0.2}GRUB}{9}{section.0.2}%
+\contentsline {subsection}{\numberline {0.2.1}Einleitung}{9}{subsection.0.2.1}%
+\contentsline {subsection}{\numberline {0.2.2}Das mehrstufige Ladekonzept}{10}{subsection.0.2.2}%
+\contentsline {subsubsection}{\nonumberline Stage 1: Der Initialzünder}{10}{subsubsection*.8}%
+\contentsline {subsubsection}{\nonumberline Stage 1.5: Der Vermittler}{11}{subsubsection*.10}%
+\contentsline {subsubsection}{\nonumberline Stage 2: Das Kontrollzentrum}{11}{subsubsection*.12}%
+\contentsline {subsection}{\numberline {0.2.3}Fazit}{11}{subsection.0.2.3}%
+\contentsline {section}{\numberline {0.3}Secure Boot}{12}{section.0.3}%
+\contentsline {subsection}{\numberline {0.3.1}Secure Boot Mechanism}{12}{subsection.0.3.1}%
+\contentsline {subsubsection}{\nonumberline Die Vertrauenskette}{12}{subsubsection*.14}%
+\contentsline {subsubsection}{\nonumberline Der Verifizierungsprozess im Boot-Ablauf}{13}{subsubsection*.17}%
+\contentsline {subsubsection}{\nonumberline Fazit}{15}{subsubsection*.20}%
+\contentsline {subsection}{\numberline {0.3.2}Risiken}{15}{subsection.0.3.2}%
+\contentsline {subsection}{\numberline {0.3.3}Boot Hole}{15}{subsection.0.3.3}%
+\providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 
