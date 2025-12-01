@@ -1,15 +1,15 @@
 # Fdb version 4
-["bibtex main"] 1764537458.59789 "main.aux" "main.bbl" "main" 1764537818.55078 0
-  "./Citations.bib" 1764527826.34407 653 d105ba7c88ddd7da66f6ab0c2d4bfe3c ""
+["bibtex main"] 1764584945.66226 "main.aux" "main.bbl" "main" 1764584948.36065 0
+  "./Citations.bib" 1764577212.0386 1281 6944f92a63e95eebd617ff8b89c68c7a ""
   "/usr/share/texlive/texmf-dist/bibtex/bst/natbib/plainnat.bst" 1233624470 26816 ffe5423d2019860bad9f54bc402fac15 ""
-  "main.aux" 1764537818.39389 10050 cbec718d5b91cc4a1824640f9d62b792 "pdflatex"
+  "main.aux" 1764584948.22869 17968 399068a5838dcf774acfa55a1d3f9d9a "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1764537815.13885 "/home/david/SUN_Aufgabe_19/main.tex" "main.pdf" "main" 1764537818.55108 0
+["pdflatex"] 1764584945.68641 "/home/david/SUN_Aufgabe_19/main.tex" "main.pdf" "main" 1764584948.36085 0
   "/etc/texmf/web2c/texmf.cnf" 1764529136.50738 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/david/SUN_Aufgabe_19/main.tex" 1764537814.84186 25396 b2f65f2b456f1d1cabc9208379e65874 ""
+  "/home/david/SUN_Aufgabe_19/main.tex" 1764584942.48614 34601 80971bf7341758eb45f4b6c9bfc98f2f ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/adobe/courier/pcrr8r.tfm" 1136768653 1292 bd42be2f344128bff6d35d98474adfe3 ""
@@ -265,10 +265,10 @@
   "deckblatt.tex" 1764537788.69207 774 058cb791843fd843e3999537a7cd9927 ""
   "header.tex" 1764537641.26685 4289 c7c34865cec2e3d20a7c37ced119a5f5 ""
   "images/dhbw.png" 1764536986.66971 41997 f3077fe440a48c42522643f16f322484 ""
-  "main.aux" 1764537818.39389 10050 cbec718d5b91cc4a1824640f9d62b792 "pdflatex"
-  "main.bbl" 1764537458.61361 790 7f239f121089f71e12a10544df6f7f72 "bibtex main"
-  "main.tex" 1764537814.84186 25396 b2f65f2b456f1d1cabc9208379e65874 ""
-  "main.toc" 1764537818.398 1964 d6a13e02cc81f1e99115eb912d1f5ba4 "pdflatex"
+  "main.aux" 1764584948.22869 17968 399068a5838dcf774acfa55a1d3f9d9a "pdflatex"
+  "main.bbl" 1764584945.67831 1314 55d5748a1dd0fb1084d4e781dc48bb2e "bibtex main"
+  "main.tex" 1764584942.48614 34601 80971bf7341758eb45f4b6c9bfc98f2f ""
+  "main.toc" 1764584948.23249 2583 de72a0c2287893337c119d481690694f "pdflatex"
   (generated)
   "main.aux"
   "main.log"

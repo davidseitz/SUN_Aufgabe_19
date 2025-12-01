@@ -5,45 +5,51 @@ The style file: plainnat.bst
 Database file #1: Citations.bib
 Warning--entry type for "MS:SecureBoot" isn't style-file defined
 --line 11 of file Citations.bib
-You've used 2 entries,
+Warning--entry type for "CVE:2020-10713" isn't style-file defined
+--line 20 of file Citations.bib
+Warning--entry type for "NIST:CVE:2025-3052" isn't style-file defined
+--line 28 of file Citations.bib
+Warning--entry type for "BINARLY:CVE-2025-3052" isn't style-file defined
+--line 36 of file Citations.bib
+You've used 5 entries,
             2773 wiz_defined-function locations,
-            608 strings with 5227 characters,
-and the built_in function-call counts, 781 in all, are:
-= -- 64
-> -- 49
-< -- 2
-+ -- 17
-- -- 15
-* -- 62
-:= -- 132
-add.period$ -- 6
-call.type$ -- 2
-change.case$ -- 11
-chr.to.int$ -- 2
-cite$ -- 4
-duplicate$ -- 32
-empty$ -- 57
-format.name$ -- 17
-if$ -- 152
-int.to.chr$ -- 1
+            623 strings with 5545 characters,
+and the built_in function-call counts, 1678 in all, are:
+= -- 142
+> -- 79
+< -- 5
++ -- 30
+- -- 24
+* -- 113
+:= -- 267
+add.period$ -- 15
+call.type$ -- 5
+change.case$ -- 23
+chr.to.int$ -- 4
+cite$ -- 10
+duplicate$ -- 77
+empty$ -- 153
+format.name$ -- 29
+if$ -- 344
+int.to.chr$ -- 2
 int.to.str$ -- 1
 missing$ -- 0
-newline$ -- 18
-num.names$ -- 8
-pop$ -- 23
+newline$ -- 33
+num.names$ -- 20
+pop$ -- 59
 preamble$ -- 1
-purify$ -- 9
+purify$ -- 18
 quote$ -- 0
-skip$ -- 27
+skip$ -- 65
 stack$ -- 0
-substring$ -- 4
-swap$ -- 4
+substring$ -- 10
+swap$ -- 10
 text.length$ -- 1
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 22
+type$ -- 55
 warning$ -- 0
-while$ -- 6
+while$ -- 15
 width$ -- 0
-write$ -- 32
-(There was 1 warning)
+write$ -- 68
+(There were 4 warnings)

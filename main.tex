@@ -65,13 +65,13 @@
 \tableofcontents
 \clearpage
 
-\section{BIOS und UEFI}
-\subsection{Einleitung}
+\chapter{BIOS und UEFI}
+\section{Einleitung}
 Die Firmware eines Computersystems, traditionell als Basic Input/Output System (BIOS) oder modern als Unified Extensible Firmware Interface (UEFI) implementiert, bildet das fundamentale Fundament für den Start eines Betriebssystems. Sie ist die erste Software, die nach dem Einschalten des Systems ausgeführt wird, und ist somit für die Initialisierung der gesamten Hardwareplattform verantwortlich. Aufgrund dieser privilegierten Position stellt die Firmware ein äußerst attraktives Ziel für Angreifer dar. Eine Kompromittierung auf dieser Ebene kann die Integrität des gesamten Systems untergraben, da sich bösartiger Code außerhalb der Sicht- und Kontrollmechanismen des Betriebssystems einnisten kann.
 
 Dieses Kapitel liefert eine detaillierte, wissenschaftliche Analyse und einen Vergleich der beiden Boot-Prozesse, basierend auf den Erkenntnissen und Richtlinien der NIST Special Publication 800-147, "BIOS Protection Guidelines". Ziel ist es, ein tiefgehendes Verständnis für die Funktionsweise, die architektonischen Unterschiede und insbesondere die sicherheitstechnischen Implikationen beider Ansätze zu schaffen.
 
-\subsection{Der konventionelle BIOS-Boot-Prozess}
+\section{Der konventionelle BIOS-Boot-Prozess}
 Der traditionelle BIOS-Startvorgang ist ein sequenzieller und monolithischer Prozess, der seit den Anfängen der IBM-PC-Architektur weitgehend unverändert geblieben ist. Sein Ablauf ist in Abbildung \ref{fig:ConBios} dargestellt und wird im weiteren Verlauf erklärt:
 
 \begin{figure}[H]
@@ -95,7 +95,7 @@ Der traditionelle BIOS-Startvorgang ist ein sequenzieller und monolithischer Pro
 
 Ein wesentliches architektonisches Merkmal des BIOS ist seine Abhängigkeit vom 16-Bit-Real-Mode der x86-CPU, was den adressierbaren Speicher auf 1 MB beschränkt und moderne Programmierpraktiken erschwert \cite[vgl.][]{NIST:SP800-147}.
 
-\subsection{Der moderne UEFI-Boot-Prozess}
+\section{Der moderne UEFI-Boot-Prozess}
 UEFI wurde als Nachfolger des BIOS konzipiert, um dessen architektonische Beschränkungen zu überwinden. Es bietet einen flexibleren, modulareren und sichereren Ansatz für den Systemstart. Der Prozess ist in klar definierte Phasen unterteilt und in Abbildung \ref{fig:Uefi} dargestellt:
 \begin{figure}[H]
     \centering
@@ -117,7 +117,7 @@ UEFI wurde als Nachfolger des BIOS konzipiert, um dessen architektonische Beschr
 
 Der gesamte UEFI-Prozess wird im 32-Bit- oder 64-Bit-Protected-Mode ausgeführt, was einen direkten Zugriff auf den gesamten Systemspeicher ermöglicht und eine modernere, C-basierte Entwicklungsumgebung bietet. Ein zentrales Sicherheitsmerkmal ist \textbf{Secure Boot}, das sicherstellt, dass nur kryptographisch signierte Bootloader und Betriebssystemkerne geladen werden können \cite{NIST:SP800-147}.
 
-\subsection{Detaillierte Gegenüberstellung und Analyse der Unterschiede}
+\section{Detaillierte Gegenüberstellung und Analyse der Unterschiede}
 Die Unterschiede zwischen BIOS und UEFI sind fundamental und haben weitreichende Konsequenzen für Sicherheit, Flexibilität und Leistung.
 
 \begin{table}[H]
@@ -145,21 +145,21 @@ Die Unterschiede zwischen BIOS und UEFI sind fundamental und haben weitreichende
     \end{tabular}
 \end{table}
 
-\subsubsection{Sicherheitstechnische Implikationen}
+\subsection{Sicherheitstechnische Implikationen}
 Der bedeutendste Unterschied liegt im Sicherheitskonzept. Das traditionelle BIOS bietet nur minimale Schutzmechanismen. Angreifer können den MBR manipulieren (Bootkits) oder bösartige Option ROMs einschleusen, um die Kontrolle über das System zu erlangen, bevor das Betriebssystem oder jegliche Sicherheitssoftware geladen wird.
 
 UEFI adressiert diese Schwachstellen proaktiv. Der Secure-Boot-Prozess etabliert eine "Chain of Trust" (Vertrauenskette). Die Firmware selbst enthält eine Datenbank mit öffentlichen Schlüsseln und Signaturen von vertrauenswürdigen Herstellern (z.B. Microsoft, Canonical). Jeder Bootloader und jeder Treiber muss mit einem korrespondierenden privaten Schlüssel signiert sein. Die UEFI-Firmware verifiziert diese Signatur vor der Ausführung. Jeder Versuch, einen unsignierten oder mit einer ungültigen Signatur versehenen Code zu laden, wird blockiert. Dies stellt einen robusten Schutz gegen Rootkits und andere Malware dar, die den Boot-Prozess kompromittieren wollen.
 
-\subsection{Fazit}
+\section{Fazit}
 Die Transition vom konventionellen BIOS zu UEFI markiert einen fundamentalen Fortschritt in der Evolution der PC-Architektur. Während das BIOS ein Relikt aus der 16-Bit-Ära mit erheblichen architektonischen und sicherheitstechnischen Limitierungen ist, bietet UEFI eine moderne, flexible und erweiterbare Firmware-Plattform.
 
 Aus der Perspektive eines Security Architects ist die Einführung von UEFI und insbesondere von Secure Boot von entscheidender Bedeutung. Sie ermöglicht die Etablierung einer gesicherten Vertrauenskette vom Einschalten des Systems bis zum Start des Betriebssystems und schließt damit eine kritische Sicherheitslücke, die von fortgeschrittenen persistenten Bedrohungen (APTs) über Jahre ausgenutzt wurde. Die modulare Architektur und die standardisierten Schnittstellen von UEFI erleichtern zudem die Implementierung weiterer Sicherheitsfunktionen und die sichere Verwaltung der Plattform im gesamten Lebenszyklus.
 
-\section{GRUB}
-\subsection{Einleitung}
+\chapter{GRUB}
+\section{Einleitung}
 Der GRand Unified Bootloader (GRUB) ist ein Bootloader, der als Brücke zwischen der System-Firmware (BIOS/UEFI) und dem Betriebssystem fungiert. Nachdem die Firmware die grundlegende Hardware-Initialisierung abgeschlossen hat, übergibt sie die Kontrolle an GRUB. Dessen primäre Aufgabe ist es, den Kernel eines Betriebssystems in den Arbeitsspeicher zu laden und zu starten. Dieser Überblick fasst das grundlegende, mehrstufige Konzept von GRUB zusammen.
 
-\subsection{Das mehrstufige Ladekonzept}
+\section{Das mehrstufige Ladekonzept}
 Die Notwendigkeit eines mehrstufigen Ladevorgangs ergibt sich aus der fundamentalen Beschränkung des Master Boot Record (MBR) auf eine Größe von 512 Bytes. Dieser Speicherplatz ist unzureichend für einen Bootloader, der komplexe Aufgaben wie das Interpretieren von Dateisystemen und das Bereitstellen einer interaktiven Benutzeroberfläche bewältigen muss. GRUB löst dieses Problem durch eine Kette von Ladeprogrammen, bei der jede "Stufe" (Stage) die nachfolgende, funktional mächtigere Stufe lädt.
 
 \begin{center}
@@ -180,13 +180,13 @@ Die Notwendigkeit eines mehrstufigen Ladevorgangs ergibt sich aus der fundamenta
 \captionof{figure}{Schematischer Ablauf des mehrstufigen GRUB-Ladevorgangs}
 \end{center}
 
-\subsubsection{Stage 1: Der Initialzünder}
+\subsection{Stage 1: Der Initialzünder}
 Dies ist der winzige Code, der direkt im MBR residiert. Seine einzige Aufgabe ist es, die nächste Stufe (Stage 1.5 oder direkt Stage 2) zu lokalisieren und zu laden. Stage 1 hat keine Kenntnis von Dateisystemstrukturen und verlässt sich auf eine hartkodierte Sektoradresse auf dem Datenträger.
 
-\subsubsection{Stage 1.5: Der Vermittler}
+\subsection{Stage 1.5: Der Vermittler}
 Diese optionale Stufe wird in dem oft ungenutzten Bereich zwischen dem MBR und der ersten Partition installiert. Ihr entscheidender Vorteil ist die Integration eines Dateisystem-Treibers (z.B. für ext4, FAT32). Dies ermöglicht es, Stage 2 über einen Dateipfad (z.B. `/boot/grub/stage2`) zu laden, was den Prozess wesentlich robuster macht als die Verwendung fester Sektoradressen.
 
-\subsubsection{Stage 2: Das Kontrollzentrum}
+\subsection{Stage 2: Das Kontrollzentrum}
 Dies ist der eigentliche Bootloader mit vollem Funktionsumfang. Stage 2 ist verantwortlich für:
 \begin{itemize}
     \item \textbf{Lesen der Konfiguration:} Die Datei `/boot/grub/menu.lst` (bei GRUB Legacy) oder `/boot/grub/grub.cfg` (bei GRUB 2) wird eingelesen.
@@ -195,13 +195,13 @@ Dies ist der eigentliche Bootloader mit vollem Funktionsumfang. Stage 2 ist vera
     \item \textbf{Kontrollübergabe:} Schließlich wird die Ausführung an den geladenen Kernel übergeben, womit der Boot-Prozess von GRUB abgeschlossen ist.
 \end{itemize}
 
-\subsection{Fazit}
+\section{Fazit}
 Das mehrstufige Design von GRUB ist eine elegante technische Lösung für die historisch bedingten Platzbeschränkungen des MBR. Es ermöglicht, von einem minimalen Startpunkt aus einen hochflexiblen und leistungsfähigen Bootloader zu starten, der als unverzichtbares Bindeglied zwischen der Hardware-Initialisierung und dem Start moderner Betriebssysteme dient.
 
-\section{Secure Boot}
+\chapter{Secure Boot}
 Um sicherzustellen, dass während des Startvorgangs eines Computers nur vertrauenswürdige Software ausgeführt wird, verwenden moderne Systeme das UEFI-Feature Sicherer Start (Secure Boot). Der Mechanismus des sicheren Starts wird in folgendem Unterkapitel beschrieben. Ebenso werden die Risiken und Schwachstellen des Sicheren Starts anhand der entsprechenden CVE-Einträge analysiert. Insbesondere wird auf die Boot Hole Schwachstelle im GRUB2 Bootloader eingegangen.
-\subsection{Secure Boot Mechanism}
-\subsubsection{Die Vertrauenskette}
+\section{Secure Boot Mechanism}
+\subsection{Die Vertrauenskette}
 Das Kernprinzip von Secure Boot ist die Etablierung einer unveränderlichen Vertrauenskette (Chain of Trust), deren Ursprung (Root of Trust) die System-Firmware selbst ist. Jedes nachfolgende Glied in dieser Kette wird authentifiziert, bevor seine Ausführung gestattet wird. Diese hierarchische Vertrauensstellung wird durch mehrere Schlüssel-Datenbanken realisiert, die im nicht-flüchtigen Speicher (NVRAM) der Firmware gespeichert sind.
 \begin{figure}
     \centering
@@ -219,7 +219,7 @@ Das Kernprinzip von Secure Boot ist die Etablierung einer unveränderlichen Vert
     \item[Forbidden Signature Database (dbx)] Dies ist die Negativliste (Block List). Sie enthält die Hashes von bekanntermaßen bösartigen, kompromittierten oder verwundbaren Softwarekomponenten sowie widerrufene Zertifikate. Einträge in dieser Datenbank haben Vorrang vor `db`; eine Komponente, die in `dbx` aufgeführt ist, wird unter allen Umständen blockiert.
 \end{description}
 
-\subsubsection{Der Verifizierungsprozess im Boot-Ablauf}
+\subsection{Der Verifizierungsprozess im Boot-Ablauf}
 Der Boot-Vorgang unter Secure Boot folgt einem strengen, sequenziellen Validierungsprozess, der bei jedem Systemstart durchlaufen wird.
 \begin{figure}
     \centering
@@ -247,12 +247,70 @@ Der Boot-Vorgang unter Secure Boot folgt einem strengen, sequenziellen Validieru
     \item \textbf{Fortsetzung der Vertrauenskette:} Der nun validierte Bootloader setzt diesen Prozess fort. Er ist dafür verantwortlich, den Betriebssystemkernel zu laden und dessen Signatur auf die gleiche Weise zu überprüfen, bevor er die Kontrolle übergibt. Der Kernel wiederum validiert seine Treiber und kritischen Systemkomponenten. Dieser Prozess stellt sicher, dass die Vertrauenskette von der Hardware bis zum vollständig geladenen Betriebssystem lückenlos ist.
 \end{enumerate}
 
-\subsubsection{Fazit}
+\subsection{Fazit}
 Der UEFI Secure Boot Mechanismus transformiert den Systemstart von einem implizit vertrauenswürdigen in einen explizit und kryptographisch verifizierten Prozess. Durch die Implementierung einer hierarchischen Vertrauenskette, die im Hardware-Hersteller wurzelt, und die strikte Validierung jeder einzelnen Code-Komponente vor deren Ausführung, wird die Angriffsfläche für Malware, die auf die früheste Phase des Systemstarts abzielt, signifikant reduziert. Dies etabliert eine fundamentale Sicherheitsebene und gewährleistet die grundlegende Integrität der Plattform, bevor das Betriebssystem die Kontrolle übernimmt.
 
-\subsection{Risiken}
-\subsection{Boot Hole}
+\chapter{Risiken und Schwachstellen im Secure Boot Mechanismus}
+Es gibt verschiedene Risiken und Schwachstellen im Zusammenhang mit dem Secure Boot Mechanismus, die von Angreifern ausgenutzt werden können, um die Integrität des Boot-Prozesses zu kompromittieren. Im Folgenden werden einige dieser Risiken anhand spezifischer relevanter CVE-Einträge analysiert. Besonders hervorzuheben ist die Boot Hole Schwachstelle im CVE-2020-10713, die eine kritische Sicherheitslücke im GRUB2-Bootloader darstellt.
+\section{CVE-2020-10713}
+Die Schwachstelle CVE-2020-10713, bekannt als "Boot Hole", betrifft den GRUB2-Bootloader und wird mit einem CVSS-Score von 8.2 als hochriskant eingestuft \cite{CVE:2020-10713}. Sie resultiert aus einer fehlerhaften Implementierung des Parsers für die Konfigurationsdatei `grub.cfg`.
 
+\subsection{Technische Analyse}
+Da die `grub.cfg` nicht Teil der signierten Vertrauenskette ist, kann sie von einem Angreifer mit Root-Rechten modifiziert werden. Durch gezielte Manipulation der Datei wird beim Systemstart ein Buffer Overflow provoziert, der die Ausführung von unsigniertem Schadcode ermöglicht und somit Secure Boot umgeht. Abbildung \ref{fig:boothole} visualisiert die Kausalkette dieser Ausnutzung vom Erlangen der Rechte bis zur Kompromittierung. Zuerst muss der Angreifer administrative Rechte erlangen, um die `grub.cfg` zu manipulieren. Anschließend wird das System neu gestartet, wodurch GRUB2 die manipulierte Konfigurationsdatei parst. Der Buffer Overflow wird ausgelöst, was letztlich zur Ausführung von unsigniertem Code führt. Soblad dieser Code ausgeführt wird, ist die Integrität des Secure Boot Mechanismus kompromittiert, da der Angreifer die Kontrolle über den Boot-Prozess übernimmt. Als Konsequenz kann der Angreifer persistenten Schadcode einschleusen, der bereits vor dem Laden des Betriebssystems aktiv ist. Somit können auch weitere Sicherheitsmechanismen des Systems umgangen werden, da diese erst nach dem Bootvorgang ausgeführt werden.
+
+\begin{center}
+\begin{tikzpicture}[node distance=2cm]
+
+\node (start) [start, text width=3.5cm] {Angreifer erlangt Admin-Rechte};
+\node (proc1) [process, below of=start, text width=3.5cm] {Manipulation der grub.cfg Datei};
+\node (proc2) [process, below of=proc1] {System-Neustart};
+\node (proc3) [io, below of=proc2, yshift=-0.5cm, text width=3.5cm] {GRUB2 parst manipulierte grub.cfg};
+\node (proc4) [process, below of=proc3, yshift=-0.5cm, text width=3.5cm] {Buffer Overflow wird ausgelöst};
+\node (end) [end, below of=proc4, yshift=-0.5cm, text width=3.5cm] {Ausführung von unsigniertem Code};
+
+\draw [arrow] (start) -- node[anchor=west] {Privilegierte Position} (proc1);
+\draw [arrow] (proc1) -- node[anchor=west] {Bösartige Einträge eingefügt} (proc2);
+\draw [arrow] (proc2) -- node[anchor=west] {Secure Boot prüft GRUB2} (proc3);
+\draw [arrow] (proc3) -- node[anchor=west] {unsignierte grub.cfg wird ausgeführt} (proc4);
+\draw [arrow] (proc4) -- node[anchor=west] {Secure Boot umgangen} (end);
+
+\end{tikzpicture}
+\captionof{figure}{Schematischer Ablauf der Boot Hole-Ausnutzung (CVE-2020-10713)}
+\label{fig:boothole}
+\end{center}
+
+\subsection{Auswirkungen}
+Die Auswirkungen der Boot Hole Schwachstelle sind erheblich. Ein erfolgreicher Angriff kann es einem Angreifer ermöglichen, die Kontrolle über das System zu übernehmen, sensible Daten zu stehlen oder zu manipulieren und sogar weitere Angriffe auf andere Systeme im Netzwerk zu starten. Da die Schwachstelle es ermöglicht, den Secure Boot Mechanismus zu umgehen, kann der Angreifer auch andere Sicherheitsmaßnahmen, die auf dem System implementiert sind, außer Kraft setzen. Dies macht die Schwachstelle besonders gefährlich, da sie es Angreifern ermöglicht, tief in das System einzudringen und potenziell langfristigen Schaden anzurichten, ohne dass der Benutzer oder Administrator des Systems dies bemerkt.
+
+\section{CVE-2025-3052}
+Im Juni 2025 wurde eine weitere kritische Secure-Boot-Umgehung unter der Kennung CVE-2025-3052 veröffentlicht. Diese Schwachstelle wurde von BINARLY Research entdeckt und betrifft eine von Microsoft signierte UEFI-Anwendung. Mit einem CVSS-Score von 8.2 (High Severity) stellt sie eine erhebliche Bedrohung für die Systemsicherheit dar \cite{NIST:CVE:2025-3052}.
+
+\subsection{Technischer Hintergrund}
+Die Schwachstelle befindet sich in der UEFI-Anwendung \texttt{Dtbios-efi64-71.22.efi}, die mit dem weit verbreiteten Zertifikat „Microsoft Corporation UEFI CA 2011" signiert ist. Dieses Zertifikat wird von nahezu allen modernen Geräten mit aktiviertem Secure Boot als vertrauenswürdig eingestuft, da es auch zur Signierung des Shim-Bootloaders verwendet wird, der Linux-Systeme mit Secure Boot kompatibel macht \cite{BINARLY:CVE-2025-3052}.
+
+Die Schwachstelle resultiert aus einer unsicheren Verarbeitung der NVRAM-Variable \texttt{IhisiParamBuffer}. Die verwundbare Funktion liest den Inhalt dieser Variable und verwendet ihn ohne ausreichende Validierung als Zeiger für mehrere Speicherschreiboperationen. Da ein Angreifer mit privilegiertem Betriebssystemzugriff den Wert dieser NVRAM-Variable kontrollieren kann, ermöglicht dies beliebige Speicherschreibvorgänge (Arbitrary Write Vulnerability) \cite{BINARLY:CVE-2025-3052}.
+
+\subsection{Ausnutzungsmechanismus}
+Der Angriff nutzt die kontrollierte Speicherschreiboperation, um die globale Variable \texttt{gSecurity2} auf Null zu setzen. Diese Variable enthält einen Zeiger auf das Security2 Architectural Protocol, das von der UEFI-Funktion \texttt{LoadImage} zur Verifizierung von Dateien und damit zur Durchsetzung von Secure Boot verwendet wird. Wenn \texttt{gSecurity2} auf Null gesetzt wird, ist Secure Boot effektiv deaktiviert und unsignierte UEFI-Module können ausgeführt werden \cite{BINARLY:CVE-2025-3052}.
+
+Der Proof-of-Concept-Angriff erfolgt in folgenden Schritten:
+\begin{enumerate}
+    \item \textbf{Vorbereitung (privilegierte OS-Shell):} Der Angreifer setzt die NVRAM-Variable \texttt{IhisiParamBuffer} auf die Adresse von \texttt{gSecurity2} minus 0x18 und konfiguriert den UEFI Boot Manager so, dass das verwundbare Modul zusammen mit einem unsignierten zweiten Modul (Second-Stage Payload) ausgeführt wird.
+    \item \textbf{Nach dem Neustart:} Der UEFI Boot Manager führt zunächst das verwundbare Modul aus, welches durch die Speicherschreiboperation \texttt{gSecurity2} auf Null setzt.
+    \item \textbf{Payload-Ausführung:} Das zweite, unsignierte Modul wird nun ohne Secure-Boot-Prüfung geladen und kann beliebigen Code ausführen, beispielsweise ein Bootkit installieren.
+\end{enumerate}
+
+\subsection{Auswirkungen und Reichweite}
+Die Konsequenzen dieser Schwachstelle sind weitreichend. Sie ermöglicht es Angreifern, bösartige UEFI-Bootkits zu installieren, die bereits vor dem Start des Betriebssystems ausgeführt werden. Dadurch bleiben sie für herkömmliche Sicherheitsmechanismen unsichtbar. Besonders kritisch ist die Persistenz dieser Angriffe, da eine Kompromittierung auf Firmware-Ebene selbst eine Neuinstallation des Betriebssystems überdauert und nur schwer zu detektieren oder zu beseitigen ist. Die Angriffsfläche ist zudem enorm, da potenziell alle Geräte betroffen sind, die dem weit verbreiteten „Microsoft Corporation UEFI CA 2011"-Zertifikat vertrauen, welches weit verbreitet ist, da damit auch der shim Bootloader signiert ist\cite{BINARLY:CVE-2025-3052}.
+
+\subsection{Gegenmaßnahmen}
+Zur Behebung der Schwachstelle müssen folgende Maßnahmen ergriffen werden \cite{BINARLY:CVE-2025-3052}:
+\begin{enumerate}
+    \item \textbf{Aktualisierung der dbx-Datenbank:} Der Authenticode-Hash des verwundbaren Moduls muss in die Forbidden Signature Database (dbx) aufgenommen werden, um dessen Ausführung zu blockieren.
+    \item \textbf{Entfernung des verwundbaren Codes:} Der Entwickler des Moduls (vermutlich DT Research, Inc.) muss den unsicheren Code entfernen, da dies die einzige zuverlässige Methode ist, die Ausnutzung vollständig zu verhindern.
+\end{enumerate}
+\section{Fazit}
+Die analysierten Schwachstellen CVE-2020-10713 (Boot Hole) und CVE-2025-3052 verdeutlichen die kritischen Risiken, die trotz der Implementierung von Secure Boot bestehen bleiben. Beide Schwachstellen zeigen, dass selbst mit einem robusten Sicherheitsmechanismus wie Secure Boot, Fehler in der Implementierung und unzureichende Validierung von Eingaben zu erheblichen Sicherheitslücken führen können. Insbesondere die Boot Hole-Schwachstelle im GRUB2-Bootloader demonstriert, wie ein Angreifer durch die Manipulation der Konfigurationsdatei die Integrität des gesamten Boot-Prozesses kompromittieren kann. Allerdings ist der Secure Boot Mechanismus an sich nicht fehlerhaft, sondern die Implementierung und Handhabung durch Drittanbieter-Software stellt das eigentliche Risiko dar. Diese Schwachstellen unterstreichen die Notwendigkeit kontinuierlicher Sicherheitsüberprüfungen, regelmäßiger Updates und der Implementierung von Best Practices in der Softwareentwicklung, um die Integrität des Boot-Prozesses zu gewährleisten und die Systeme vor potenziellen Angriffen zu schützen. Zudem sollte die Chain of Trust regelmäßig überprüft und aktualisiert werden, um sicherzustellen, dass nur vertrauenswürdige Softwarekomponenten ausgeführt werden können.
 
 \bibliography{Citations}
 \end{document}
