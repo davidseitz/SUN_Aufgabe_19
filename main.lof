@@ -1,13 +1,14 @@
 \babel@toc {ngerman}{}\relax 
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {1.1}{\ignorespaces Abblauf des Konventionellen BIOS \cite {NIST:SP800-147}}}{6}{figure.caption.4}%
-\contentsline {figure}{\numberline {1.2}{\ignorespaces UEFI-Boot-Prozess \cite {NIST:SP800-147}}}{8}{figure.caption.5}%
+\contentsline {figure}{\numberline {1.1}{\ignorespaces Abblauf des Konventionellen BIOS \blx@tocontentsinit {0}\cite {NIST:SP800-147}}}{6}{figure.caption.4}%
+\contentsline {figure}{\numberline {1.2}{\ignorespaces UEFI-Boot-Prozess \blx@tocontentsinit {0}\cite {NIST:SP800-147}}}{8}{figure.caption.5}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {2.1}{\ignorespaces Schematischer Ablauf des mehrstufigen GRUB-Ladevorgangs}}{13}{figure.2.1}%
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Schematischer Ablauf des mehrstufigen GRUB-Ladevorgangs}}{13}{figure.caption.7}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces Datenbanken genutzt für sicheren Start \cite [vgl. ][]{MS:SecureBoot}}}{16}{figure.caption.7}%
-\contentsline {figure}{\numberline {3.2}{\ignorespaces Sicherer Start in Microsoft Windows Systemen \cite [vgl.][]{MS:SecureBoot}}}{17}{figure.caption.8}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Datenbanken genutzt für sicheren Start \blx@tocontentsinit {0}\cite [vgl. ][]{MS:SecureBoot}}}{16}{figure.caption.8}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Sicherer Start in Microsoft Windows Systemen \blx@tocontentsinit {0}\cite [vgl.][]{MS:SecureBoot}}}{17}{figure.caption.9}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {4.1}{\ignorespaces Schematischer Ablauf der Boot Hole-Ausnutzung (CVE-2020-10713)}}{20}{figure.4.1}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Schematischer Ablauf der Boot Hole-Ausnutzung (CVE-2020-10713)}}{20}{figure.caption.10}%
+\def \@chapapp {\appendixname }
 \addvspace {10\p@ }
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 

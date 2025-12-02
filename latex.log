@@ -1,0 +1,682 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.27 (MiKTeX 25.4) (preloaded format=pdflatex.fmt)
+ restricted \write18 enabled.
+entering extended mode
+(main.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-11-06>
+(/home/david/.miktex/texmfs/install/tex/latex/koma-script/scrreprt.cls
+Document Class: scrreprt 2025/09/09 v3.48 KOMA-Script document class (report)
+(/home/david/.miktex/texmfs/install/tex/latex/koma-script/scrkbase.sty
+(/home/david/.miktex/texmfs/install/tex/latex/koma-script/scrbase.sty
+(/home/david/.miktex/texmfs/install/tex/latex/koma-script/scrlfile.sty
+(/home/david/.miktex/texmfs/install/tex/latex/koma-script/scrlfile-hook.sty
+(/home/david/.miktex/texmfs/install/tex/latex/koma-script/scrlogo.sty)))
+(/home/david/.miktex/texmfs/install/tex/latex/graphics/keyval.sty)))
+(/home/david/.miktex/texmfs/install/tex/latex/koma-script/tocbasic.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/koma-script/scrsize12pt.clo)
+(/home/david/.miktex/texmfs/install/tex/latex/koma-script/typearea.sty))
+(header.tex (/home/david/.miktex/texmfs/install/tex/latex/preprint/fullpage.sty
+) (/home/david/.miktex/texmfs/install/tex/latex/microtype/microtype.sty
+(/home/david/.miktex/texmfs/install/tex/latex/etoolbox/etoolbox.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/microtype/microtype-pdftex.def)
+(/home/david/.miktex/texmfs/install/tex/latex/microtype/microtype.cfg))
+(/home/david/.miktex/texmfs/install/tex/latex/base/inputenc.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/base/fontenc.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/setspace/setspace.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/base/makeidx.sty)
+(/home/david/.miktex/texmfs/install/tex/generic/babel/babel.sty
+(/home/david/.miktex/texmfs/install/tex/generic/babel/txtbabel.def)
+*************************************
+* Local config file bblopts.cfg used
+*
+(/home/david/.miktex/texmfs/install/tex/latex/arabi/bblopts.cfg)
+(/home/david/.miktex/texmfs/install/tex/generic/babel/locale/invalid/babel-nger
+man.tex) (/home/david/.miktex/texmfs/install/tex/latex/babel-german/ngerman.ldf
+(/home/david/.miktex/texmfs/install/tex/latex/babel-german/ngermanb.ldf
+
+Package babel Warning: No hyphenation patterns were preloaded for
+(babel)                the language 'German (new orthography)' into the format.
+
+(babel)                Please, configure your TeX system to add them and
+(babel)                rebuild the format. Now I will use the patterns
+(babel)                preloaded for \language=0 instead on input line 48.
+
+))) (/home/david/.miktex/texmfs/install/tex/latex/csquotes/csquotes.sty
+(/home/david/.miktex/texmfs/install/tex/latex/csquotes/csquotes.def)
+(/home/david/.miktex/texmfs/install/tex/latex/csquotes/csquotes.cfg))
+(/home/david/.miktex/texmfs/install/tex/latex/tools/longtable.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/graphics/graphicx.sty
+(/home/david/.miktex/texmfs/install/tex/latex/graphics/graphics.sty
+(/home/david/.miktex/texmfs/install/tex/latex/graphics/trig.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/graphics-cfg/graphics.cfg)
+(/home/david/.miktex/texmfs/install/tex/latex/graphics-def/pdftex.def)))
+(/home/david/.miktex/texmfs/install/tex/latex/graphics/color.sty
+(/home/david/.miktex/texmfs/install/tex/latex/graphics-cfg/color.cfg)
+(/home/david/.miktex/texmfs/install/tex/latex/graphics/mathcolor.ltx))
+(/home/david/.miktex/texmfs/install/tex/latex/hyperref/hyperref.sty
+(/home/david/.miktex/texmfs/install/tex/generic/iftex/iftex.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/home/david/.miktex/texmfs/install/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/home/david/.miktex/texmfs/install/tex/generic/pdfescape/pdfescape.sty
+(/home/david/.miktex/texmfs/install/tex/generic/ltxcmds/ltxcmds.sty)
+(/home/david/.miktex/texmfs/install/tex/generic/pdftexcmds/pdftexcmds.sty
+(/home/david/.miktex/texmfs/install/tex/generic/infwarerr/infwarerr.sty)))
+(/home/david/.miktex/texmfs/install/tex/latex/hycolor/hycolor.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/hyperref/nameref.sty
+(/home/david/.miktex/texmfs/install/tex/latex/refcount/refcount.sty)
+(/home/david/.miktex/texmfs/install/tex/generic/gettitlestring/gettitlestring.s
+ty (/home/david/.miktex/texmfs/install/tex/latex/kvoptions/kvoptions.sty)))
+(/home/david/.miktex/texmfs/install/tex/generic/stringenc/stringenc.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/hyperref/pd1enc.def)
+(/home/david/.miktex/texmfs/install/tex/generic/intcalc/intcalc.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/hyperref/puenc.def)
+(/home/david/.miktex/texmfs/install/tex/latex/url/url.sty)
+(/home/david/.miktex/texmfs/install/tex/generic/bitset/bitset.sty
+(/home/david/.miktex/texmfs/install/tex/generic/bigintcalc/bigintcalc.sty)))
+(/home/david/.miktex/texmfs/install/tex/latex/hyperref/hpdftex.def
+(/home/david/.miktex/texmfs/install/tex/latex/rerunfilecheck/rerunfilecheck.sty
+
+(/home/david/.miktex/texmfs/install/tex/generic/uniquecounter/uniquecounter.sty
+))) (/home/david/.miktex/texmfs/install/tex/latex/psnfss/palatino.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/listings/listings.sty
+(/home/david/.miktex/texmfs/install/tex/latex/listings/lstpatch.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/listings/lstmisc.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/listings/listings.cfg))
+==> First Aid for listings.sty no longer applied!
+    Expected:
+        2024/09/23 1.10c (Carsten Heinz)
+    but found:
+        2025/11/14 1.11b (Carsten Heinz)
+    so I'm assuming it got fixed.
+(/home/david/.miktex/texmfs/install/tex/latex/listings/lstlang1.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/listings/lstlang1.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/listings/lstlang2.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/glossaries/base/glossaries.sty
+(/home/david/.miktex/texmfs/install/tex/latex/base/ifthen.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/xkeyval/xkeyval.sty
+(/home/david/.miktex/texmfs/install/tex/generic/xkeyval/xkeyval.tex
+(/home/david/.miktex/texmfs/install/tex/generic/xkeyval/xkvutils.tex)))
+(/home/david/.miktex/texmfs/install/tex/latex/mfirstuc/mfirstuc.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/xfor/xfor.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/amsmath/amsgen.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/tracklang/tracklang.sty
+(/home/david/.miktex/texmfs/install/tex/generic/tracklang/tracklang.tex))
+(/home/david/.miktex/texmfs/install/tex/latex/translator/translator.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/glossaries-german/glossaries-germ
+an.ldf)
+(/home/david/.miktex/texmfs/install/tex/latex/datatool/datatool-base.sty
+(/home/david/.miktex/texmfs/install/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/home/david/.miktex/texmfs/install/tex/latex/amsmath/amstext.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/amsmath/amsbsy.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/amsmath/amsopn.sty))
+(/home/david/.miktex/texmfs/install/tex/latex/datatool/datatool-l3fp.def)
+(/home/david/.miktex/texmfs/install/tex/latex/datatool/datatool-utf8.ldf)
+
+Package tracklang Warning: No `datatool' support for dialect `ngerman'  on inpu
+t line 9924.
+
+)
+(/home/david/.miktex/texmfs/install/tex/latex/glossaries/styles/glossary-hypern
+av.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/glossaries/styles/glossary-list.s
+ty)
+(/home/david/.miktex/texmfs/install/tex/latex/glossaries/styles/glossary-long.s
+ty)
+(/home/david/.miktex/texmfs/install/tex/latex/glossaries/styles/glossary-super.
+sty (/home/david/.miktex/texmfs/install/tex/latex/supertabular/supertabular.sty
+))
+(/home/david/.miktex/texmfs/install/tex/latex/glossaries/styles/glossary-tree.s
+ty)) (/home/david/.miktex/texmfs/install/tex/latex/acronym/acronym.sty
+(/home/david/.miktex/texmfs/install/tex/latex/bigfoot/suffix.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/xstring/xstring.sty
+(/home/david/.miktex/texmfs/install/tex/generic/xstring/xstring.tex)))
+(/home/david/.miktex/texmfs/install/tex/latex/footmisc/footmisc.sty
+(/home/david/.miktex/texmfs/install/tex/latex/bigfoot/perpage.sty))
+(/home/david/.miktex/texmfs/install/tex/latex/bookmark/bookmark.sty
+(/home/david/.miktex/texmfs/install/tex/latex/bookmark/bkm-pdftex.def))
+(/home/david/.miktex/texmfs/install/tex/latex/float/float.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/tools/array.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/eurosym/eurosym.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/wrapfig/wrapfig.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/comment/comment.sty
+Excluding comment 'comment') Special comment 'k')
+(/home/david/.miktex/texmfs/install/tex/latex/geometry/geometry.sty
+(/home/david/.miktex/texmfs/install/tex/generic/iftex/ifvtex.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/geometry/geometry.cfg))
+(/home/david/.miktex/texmfs/install/tex/latex/booktabs/booktabs.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/enumitem/enumitem.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/caption/caption.sty
+(/home/david/.miktex/texmfs/install/tex/latex/caption/caption3.sty)
+
+Package caption Warning: Unknown document class (or package),
+(caption)                standard defaults will be used.
+See the caption package documentation for explanation.
+
+(/home/david/.miktex/texmfs/install/tex/latex/caption/ltcaption.sty))
+(/home/david/.miktex/texmfs/install/tex/latex/pgf/frontendlayer/tikz.sty
+(/home/david/.miktex/texmfs/install/tex/latex/pgf/basiclayer/pgf.sty
+(/home/david/.miktex/texmfs/install/tex/latex/pgf/utilities/pgfrcs.sty
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/utilities/pgfutil-common.te
+x)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/utilities/pgfutil-latex.def
+) (/home/david/.miktex/texmfs/install/tex/generic/pgf/utilities/pgfrcs.code.tex
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/pgf.revision.tex)))
+(/home/david/.miktex/texmfs/install/tex/latex/pgf/basiclayer/pgfcore.sty
+(/home/david/.miktex/texmfs/install/tex/latex/pgf/systemlayer/pgfsys.sty
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/systemlayer/pgfsys.code.tex
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/utilities/pgfkeys.code.tex
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/utilities/pgfkeyslibraryfil
+tered.code.tex))
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/systemlayer/pgf.cfg)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/systemlayer/pgfsys-pdftex.d
+ef
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/systemlayer/pgfsys-common-p
+df.def)))
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/systemlayer/pgfsyssoftpath.
+code.tex)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/systemlayer/pgfsysprotocol.
+code.tex)) (/home/david/.miktex/texmfs/install/tex/latex/xcolor/xcolor.sty
+(/home/david/.miktex/texmfs/install/tex/latex/graphics-cfg/color.cfg)
+(/home/david/.miktex/texmfs/install/tex/latex/graphics/mathcolor.ltx))
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcore.code.tex
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/math/pgfmath.code.tex
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/math/pgfmathutil.code.tex)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/math/pgfmathparser.code.tex
+)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/math/pgfmathfunctions.code.
+tex)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/math/pgfmathfunctions.basic
+.code.tex)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/math/pgfmathfunctions.trigo
+nometric.code.tex)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/math/pgfmathfunctions.rando
+m.code.tex)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/math/pgfmathfunctions.compa
+rison.code.tex)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/math/pgfmathfunctions.base.
+code.tex)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/math/pgfmathfunctions.round
+.code.tex)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/math/pgfmathfunctions.misc.
+code.tex)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/math/pgfmathfunctions.integ
+erarithmetics.code.tex)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/math/pgfmathcalc.code.tex)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/math/pgfmathfloat.code.tex)
+) (/home/david/.miktex/texmfs/install/tex/generic/pgf/math/pgfint.code.tex)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcorepoints.co
+de.tex)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcorepathconst
+ruct.code.tex)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcorepathusage
+.code.tex)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcorescopes.co
+de.tex)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcoregraphicst
+ate.code.tex)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcoretransform
+ations.code.tex)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcorequick.cod
+e.tex)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcoreobjects.c
+ode.tex)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcorepathproce
+ssing.code.tex)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcorearrows.co
+de.tex)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcoreshade.cod
+e.tex)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcoreimage.cod
+e.tex)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcoreexternal.
+code.tex)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcorelayers.co
+de.tex)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcoretranspare
+ncy.code.tex)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcorepatterns.
+code.tex)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/basiclayer/pgfcorerdf.code.
+tex)))
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/modules/pgfmoduleshapes.cod
+e.tex)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/modules/pgfmoduleplot.code.
+tex)
+(/home/david/.miktex/texmfs/install/tex/latex/pgf/compatibility/pgfcomp-version
+-0-65.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/pgf/compatibility/pgfcomp-version
+-1-18.sty))
+(/home/david/.miktex/texmfs/install/tex/latex/pgf/utilities/pgffor.sty
+(/home/david/.miktex/texmfs/install/tex/latex/pgf/utilities/pgfkeys.sty
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/utilities/pgfkeys.code.tex)
+) (/home/david/.miktex/texmfs/install/tex/latex/pgf/math/pgfmath.sty
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/math/pgfmath.code.tex))
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/utilities/pgffor.code.tex))
+
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/frontendlayer/tikz/tikz.cod
+e.tex
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/libraries/pgflibraryplothan
+dlers.code.tex)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/modules/pgfmodulematrix.cod
+e.tex)
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/frontendlayer/tikz/librarie
+s/tikzlibrarytopaths.code.tex)))
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/frontendlayer/tikz/librarie
+s/tikzlibraryshapes.geometric.code.tex
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/libraries/shapes/pgflibrary
+shapes.geometric.code.tex))
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/frontendlayer/tikz/librarie
+s/tikzlibraryarrows.code.tex
+(/home/david/.miktex/texmfs/install/tex/generic/pgf/libraries/pgflibraryarrows.
+code.tex)) (/home/david/.miktex/texmfs/install/tex/latex/tools/tabularx.sty)
+(/home/david/.miktex/texmfs/install/tex/latex/biblatex/biblatex.sty
+(/home/david/.miktex/texmfs/install/tex/latex/logreq/logreq.sty
+(/home/david/.miktex/texmfs/install/tex/latex/logreq/logreq.def))
+(/home/david/.miktex/texmfs/install/tex/latex/biblatex/blx-dm.def)
+(/home/david/.miktex/texmfs/install/tex/latex/biblatex/blx-compat.def)
+(/home/david/.miktex/texmfs/install/tex/latex/biblatex/biblatex.def)
+(/home/david/.miktex/texmfs/install/tex/latex/biblatex/bbx/numeric.bbx
+(/home/david/.miktex/texmfs/install/tex/latex/biblatex/bbx/standard.bbx))
+(/home/david/.miktex/texmfs/install/tex/latex/biblatex/cbx/numeric.cbx)
+(/home/david/.miktex/texmfs/install/tex/latex/biblatex/biblatex.cfg)
+
+! Package xkeyval Error: `biber' undefined in families `blx@opt@pre'.
+
+See the xkeyval package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.16446 \blx@processoptions
+                           
+(/home/david/.miktex/texmfs/install/tex/latex/l3kernel/expl3.sty
+(/home/david/.miktex/texmfs/install/tex/latex/l3backend/l3backend-pdftex.def))
+(/home/david/.miktex/texmfs/install/tex/latex/biblatex/blx-case-expl3.sty
+(/home/david/.miktex/texmfs/install/tex/latex/l3packages/xparse/xparse.sty)))
+(/home/david/.miktex/texmfs/install/tex/latex/psnfss/t1ppl.fd) (main.aux)
+
+Package microtype Warning: Unable to apply patch `footnote' on input line 51.
+
+(/home/david/.miktex/texmfs/install/tex/latex/microtype/mt-ppl.cfg)
+(/home/david/.miktex/texmfs/install/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/home/david/.miktex/texmfs/install/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/home/david/.miktex/texmfs/install/tex/latex/00miktex/epstopdf-sys.cfg))
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+(/home/david/.miktex/texmfs/install/tex/latex/biblatex/lbx/ngerman.lbx
+(/home/david/.miktex/texmfs/install/tex/latex/biblatex/lbx/german.lbx)
+(/home/david/.miktex/texmfs/install/tex/latex/biblatex/lbx/german.lbx))
+(main.bbl) (deckblatt.tex [1{/home/david/.miktex/texmfs/data/fonts/map/pdftex/p
+dftex.map}{/home/david/.miktex/texmfs/install/fonts/enc/dvips/base/8r.enc} <./i
+mages/dhbw.png>]) (/home/david/.miktex/texmfs/install/tex/latex/psnfss/t1phv.fd
+) (main.toc (/home/david/.miktex/texmfs/install/tex/latex/microtype/mt-cmr.cfg)
+) [2] (main.lof
+
+Package xcolor Warning: Incompatible color definition on input line 3.
+
+
+Package xcolor Warning: Incompatible color definition on input line 4.
+
+
+Package xcolor Warning: Incompatible color definition on input line 8.
+
+
+Package xcolor Warning: Incompatible color definition on input line 9.
+
+) [3] (main.lot) [4]
+chapter 1.
+
+Overfull \hbox (7.51341pt too wide) in paragraph at lines 62--63
+\T1/ppl/m/n/12 (-20) der gesamten Hardwareplattform verantwortlich. Aufgrund di
+eser privilegierten Position
+
+Overfull \hbox (5.77629pt too wide) in paragraph at lines 62--63
+\T1/ppl/m/n/12 (-20) auf dieser Ebene kann die Integrität des gesamten Systems 
+untergraben, da sich bösartiger
+
+Overfull \hbox (7.58124pt too wide) in paragraph at lines 64--65
+\T1/ppl/m/n/12 (-20) Verständnis für die Funktionsweise, die architektonischen 
+Unterschiede und insbesondere
+
+Package xcolor Warning: Incompatible color definition on input line 72.
+
+
+Package xcolor Warning: Incompatible color definition on input line 72.
+
+[5]
+
+Package xcolor Warning: Incompatible color definition on input line 77.
+
+
+Package xcolor Warning: Incompatible color definition on input line 79.
+
+
+Package xcolor Warning: Incompatible color definition on input line 82.
+
+
+Overfull \hbox (62.5307pt too wide) in paragraph at lines 82--83
+\T1/ppl/m/n/12 (-20) Systeminitialisierung sucht das BIOS nach weiteren Geräten
+ wie Grafikkarten, Netzwerkadaptern
+
+Overfull \hbox (13.66798pt too wide) in paragraph at lines 82--83
+\T1/ppl/m/n/12 (-20) und führt sie aus. Dadurch wird die Funktionalität des Sys
+tems erweitert, beispielsweise
+[6 <./ConventionalBios.png>]
+
+Package xcolor Warning: Incompatible color definition on input line 84.
+
+
+Package xcolor Warning: Incompatible color definition on input line 86.
+
+
+Package xcolor Warning: Incompatible color definition on input line 89.
+
+
+Package xcolor Warning: Incompatible color definition on input line 96.
+
+
+Package xcolor Warning: Incompatible color definition on input line 96.
+
+
+Overfull \hbox (26.61711pt too wide) in paragraph at lines 92--98
+\T1/ppl/m/n/12 (-20) UEFI wurde als Nachfolger des BIOS konzipiert, um dessen a
+rchitektonische Beschränkungen
+[7]
+
+Package xcolor Warning: Incompatible color definition on input line 100.
+
+
+Package xcolor Warning: Incompatible color definition on input line 102.
+
+
+Overfull \hbox (61.55682pt too wide) in paragraph at lines 102--103
+[]\T1/ppl/b/n/12 (-20) Pre-EFI Initialization (PEI) Phase: \T1/ppl/m/n/12 (-20)
+ In dieser Phase werden die wesentlichen Systemkomponenten
+
+Overfull \hbox (27.71329pt too wide) in paragraph at lines 102--103
+\T1/ppl/m/n/12 (-20) wie CPU, Chipsatz und Arbeitsspeicher initialisiert. Die P
+EI-Phase ist dafür verantwortlich,
+
+Package xcolor Warning: Incompatible color definition on input line 104.
+
+
+Package xcolor Warning: Incompatible color definition on input line 106.
+
+[8 <./UEFI.png>]
+
+Package xcolor Warning: Incompatible color definition on input line 108.
+
+
+Package xcolor Warning: Incompatible color definition on input line 111.
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 124--124
+\T1/ppl/m/n/12 (+20) Code und Daten eng
+
+Underfull \hbox (badness 6220) in paragraph at lines 124--125
+\T1/ppl/m/n/12 (+20) klare Trennung in Phasen
+
+Underfull \hbox (badness 3396) in paragraph at lines 124--125
+\T1/ppl/m/n/12 (+20) (SEC, PEI, DXE, etc.) und
+
+Underfull \hbox (badness 10000) in paragraph at lines 126--126
+[]|\T1/ppl/m/n/12 (+20) Hauptsächlich 16-Bit-Real-
+
+Underfull \hbox (badness 3281) in paragraph at lines 128--129
+[]|\T1/ppl/m/n/12 (+20) EFI-Applikationen, die von
+
+Underfull \hbox (badness 1997) in paragraph at lines 128--129
+\T1/ppl/m/n/12 (+20) einer GUID Partition Table
+
+Underfull \hbox (badness 10000) in paragraph at lines 128--129
+\T1/ppl/m/n/12 (+20) Partition (ESP) geladen
+
+Overfull \hbox (7.02222pt too wide) in paragraph at lines 130--130
+[]|\T1/ppl/b/n/12 (-20) Sicherheitsfunktionen| 
+
+Underfull \hbox (badness 10000) in paragraph at lines 130--130
+\T1/ppl/m/n/12 (+20) Kein Mechanismus zur
+
+Underfull \hbox (badness 10000) in paragraph at lines 130--131
+[]|\T1/ppl/m/n/12 (+20) Integrierte
+
+Underfull \hbox (badness 10000) in paragraph at lines 130--131
+\T1/ppl/m/n/12 (+20) Sicherheitsarchitektur,
+
+Underfull \hbox (badness 10000) in paragraph at lines 132--132
+[]|\T1/ppl/m/n/12 (+20) Abhängig von
+
+Underfull \hbox (badness 10000) in paragraph at lines 132--133
+[]|\T1/ppl/m/n/12 (+20) Kann einen vollständigen,
+
+Underfull \hbox (badness 10000) in paragraph at lines 132--133
+\T1/ppl/m/n/12 (+20) vom Betriebssystem
+
+Underfull \hbox (badness 10000) in paragraph at lines 132--133
+\T1/ppl/m/n/12 (+20) (inkl. TCP/IP) nativ
+
+Overfull \hbox (37.24333pt too wide) in paragraph at lines 120--135
+ [][] 
+[9] [10]
+Overfull \hbox (16.42493pt too wide) in paragraph at lines 140--141
+\T1/ppl/m/n/12 (-20) öffentlichen Schlüsseln und Signaturen von vertrauenswürdi
+gen Herstellern (z.B. Microsoft,
+
+Overfull \hbox (16.9845pt too wide) in paragraph at lines 145--146
+\T1/ppl/m/n/12 (-20) gesicherten Vertrauenskette vom Einschalten des Systems bi
+s zum Start des Betriebssystems.
+[11]
+chapter 2.
+
+Package xcolor Warning: Incompatible color definition on input line 148.
+
+
+Package xcolor Warning: Incompatible color definition on input line 151.
+
+
+Overfull \hbox (24.35277pt too wide) in paragraph at lines 151--152
+\T1/ppl/m/n/12 (-20) Interpretieren von Dateisystemen und das Bereitstellen ein
+er interaktiven Benutzeroberfläche
+[12]
+
+Package xcolor Warning: Incompatible color definition on input line 172.
+
+
+Package xcolor Warning: Incompatible color definition on input line 175.
+
+
+Package xcolor Warning: Incompatible color definition on input line 178.
+
+
+Overfull \hbox (52.83937pt too wide) in paragraph at lines 178--179
+\T1/ppl/m/n/12 (-20) Stage 2 ist der eigentliche Bootloader mit vollem Funktion
+sumfang. Er liest die Konfigurationsdatei
+[13]
+Overfull \hbox (12.06912pt too wide) in paragraph at lines 181--182
+\T1/ppl/m/n/12 (-20) bedingten Platzbeschränkungen des MBR. Es ermöglicht, von 
+einem minimalen Startpunkt
+
+Overfull \hbox (14.70921pt too wide) in paragraph at lines 181--182
+\T1/ppl/m/n/12 (-20) aus einen hochflexiblen und leistungsfähigen Bootloader zu
+ starten, der als unverzichtbares
+
+Overfull \hbox (19.70355pt too wide) in paragraph at lines 181--182
+\T1/ppl/m/n/12 (-20) Bindeglied zwischen der Hardware-Initialisierung und dem S
+tart moderner Betriebssysteme
+[14]
+chapter 3.
+
+Overfull \hbox (28.80264pt too wide) in paragraph at lines 184--185
+\T1/ppl/m/n/12 (-20) Um sicherzustellen, dass während des Startvorgangs eines C
+omputers nur vertrauenswürdige
+
+Package xcolor Warning: Incompatible color definition on input line 190.
+
+
+Package xcolor Warning: Incompatible color definition on input line 190.
+
+
+Overfull \hbox (19.30104pt too wide) in paragraph at lines 186--194
+\T1/ppl/m/n/12 (-20) Das Kernprinzip von Secure Boot ist die Etablierung einer 
+unveränderlichen Vertrauenskette
+
+Overfull \hbox (1.98238pt too wide) in paragraph at lines 186--194
+\T1/ppl/m/n/12 (-20) nachfolgende Glied in dieser Kette wird authentifiziert, b
+evor seine Ausführung gestattet
+
+Overfull \hbox (3.75777pt too wide) in paragraph at lines 186--194
+\T1/ppl/m/n/12 (-20) wird. Diese hierarchische Vertrauensstellung wird durch me
+hrere Schlüssel-Datenbanken
+
+Overfull \hbox (7.32285pt too wide) in paragraph at lines 194--195
+\T1/ppl/m/n/12 (-20) OEM sicher verwahrt und dient ausschlieÿlich zur Signierun
+g von Aktualisierungen
+
+Overfull \hbox (12.94125pt too wide) in paragraph at lines 196--197
+\T1/ppl/m/n/12 (-20) Signaturdatenbanken `db` und `dbx` zu modifizieren. Dies e
+ntkoppelt die Verwaltung
+
+Overfull \hbox (10.12373pt too wide) in paragraph at lines 198--199
+[]\T1/ppl/m/n/12 (-20) Dies ist die Positivliste (Allow List). Sie enthält eine
+ Sammlung
+[15]
+Overfull \hbox (3.40672pt too wide) in paragraph at lines 200--201
+\T1/ppl/m/n/12 (-20) die Hashes von bekanntermaÿen bösartigen, kompromittierten
+ oder verwundbaren
+
+Overfull \hbox (3.07657pt too wide) in paragraph at lines 200--201
+\T1/ppl/m/n/12 (-20) Softwarekomponenten sowie widerrufene Zertifikate. Einträg
+e in dieser Datenbank
+
+Package xcolor Warning: Incompatible color definition on input line 208.
+
+
+Package xcolor Warning: Incompatible color definition on input line 208.
+
+
+Overfull \hbox (24.29576pt too wide) in paragraph at lines 204--212
+\T1/ppl/m/n/12 (-20) Der Boot-Vorgang unter Secure Boot folgt einem strengen, s
+equenziellen Validierungsprozess,
+
+Overfull \hbox (5.97522pt too wide) in paragraph at lines 214--215
+[]\T1/ppl/b/n/12 (-20) Laden der nächsten Komponente: \T1/ppl/m/n/12 (-20) Die 
+Firmware versucht, die nächste Komponente
+
+Overfull \hbox (2.51036pt too wide) in paragraph at lines 216--217
+[]\T1/ppl/b/n/12 (-20) Kryptographische Verifizierung: \T1/ppl/m/n/12 (-20) Bev
+or die Kontrolle an den Bootloader übergeben
+
+Overfull \hbox (11.6276pt too wide) in paragraph at lines 216--217
+\T1/ppl/m/n/12 (-20) wird, führt die Secure[]Boot[]Implementierung in der Firmw
+are eine kryptographische
+
+Overfull \hbox (1.46715pt too wide) in paragraph at lines 216--217
+\T1/ppl/m/n/12 (-20) Überprüfung durch: Zunächst wird der Hash der zu ladenden 
+Binärdatei berechnet
+[16 <./SecureBootDatabases.png>]
+(/home/david/.miktex/texmfs/install/tex/latex/psnfss/t1pcr.fd)
+Overfull \hbox (0.11467pt too wide) in paragraph at lines 218--220
+\T1/ppl/m/n/12 (-20) eingestuft und die Firmware übergibt die Ausführungskontro
+lle an den Bootloader.
+
+Overfull \hbox (39.71446pt too wide) in paragraph at lines 221--222
+\T1/ppl/m/n/12 (-20) übergibt. Der Kernel wiederum validiert seine Treiber und 
+kritischen Systemkomponenten.
+[17 <./MSSecureBoot.png>]
+Overfull \hbox (11.19911pt too wide) in paragraph at lines 225--226
+\T1/ppl/m/n/12 (-20) Der UEFI Secure Boot verwandelt den Systemstart von einem 
+implizit vertrauenswürdigen
+[18]
+chapter 4.
+
+Package xcolor Warning: Incompatible color definition on input line 230.
+
+
+Overfull \hbox (2.52011pt too wide) in paragraph at lines 230--231
+\T1/ppl/m/n/12 (-20) resultiert aus einer fehlerhaften Implementierung des Pars
+ers für die Konfigurationsdatei
+
+Overfull \hbox (10.39966pt too wide) in paragraph at lines 233--234
+\T1/ppl/m/n/12 (-20) was letztlich zur Ausführung von unsigniertem Code führt. 
+Soblad dieser Code ausgeführt
+[19]
+Overfull \hbox (26.32774pt too wide) in paragraph at lines 257--258
+\T1/ppl/m/n/12 (-20) und potenziell langfristigen Schaden anzurichten, ohne das
+s der Benutzer oder Administrator
+[20]
+
+Package xcolor Warning: Incompatible color definition on input line 260.
+
+
+Overfull \hbox (3.72049pt too wide) in paragraph at lines 260--261
+\T1/ppl/m/n/12 (-20) Score von 8.2 (High Severity) stellt sie eine erhebliche B
+edrohung für die Systemsicherheit
+
+Package xcolor Warning: Incompatible color definition on input line 263.
+
+
+Package xcolor Warning: Incompatible color definition on input line 265.
+
+
+Overfull \hbox (45.63493pt too wide) in paragraph at lines 265--266
+\T1/ppl/m/n/12 (-20) verwendet ihn ohne ausreichende Validierung als Zeiger für
+ mehrere Speicherschreiboperationen.
+
+Overfull \hbox (7.01587pt too wide) in paragraph at lines 265--266
+\T1/ppl/m/n/12 (-20) Variable kontrollieren kann, ermöglicht dies beliebige Spe
+icherschreibvorgänge (Arbitrary
+
+Package xcolor Warning: Incompatible color definition on input line 268.
+
+
+Overfull \hbox (16.69855pt too wide) in paragraph at lines 268--269
+\T1/ppl/m/n/12 (-20) Dateien und damit zur Durchsetzung von Secure Boot verwend
+et wird. Wenn \T1/pcr/m/n/12 gSecurity2
+
+Package xcolor Warning: Incompatible color definition on input line 270.
+
+
+Overfull \hbox (17.17316pt too wide) in paragraph at lines 272--273
+\T1/pcr/m/n/12 IhisiParamBuffer \T1/ppl/m/n/12 (-20) auf die Adresse von \T1/pc
+r/m/n/12 gSecurity2 \T1/ppl/m/n/12 (-20) minus 0x18 und konfiguriert
+[21]
+
+Package xcolor Warning: Incompatible color definition on input line 278.
+
+
+Overfull \hbox (10.47188pt too wide) in paragraph at lines 278--279
+\T1/ppl/m/n/12 (-20) unsichtbar. Besonders kritisch ist die Persistenz dieser A
+ngriffe, da eine Kompromittierung
+
+Package xcolor Warning: Incompatible color definition on input line 281.
+
+
+Overfull \hbox (75.90747pt too wide) in paragraph at lines 287--288
+\T1/ppl/m/n/12 (-20) bestehen bleiben. Beide Schwachstellen zeigen, dass selbst
+ mit einem robusten Sicherheitsmechanismus
+
+Overfull \hbox (2.36288pt too wide) in paragraph at lines 287--288
+\T1/ppl/m/n/12 (-20) fehlerhaft, sondern die Implementierung und Handhabung dur
+ch Drittanbieter-Software
+
+Overfull \hbox (23.50432pt too wide) in paragraph at lines 287--288
+\T1/ppl/m/n/12 (-20) kontinuierlicher Sicherheitsüberprüfungen, regelmäÿiger Up
+dates und der Implementierung
+[22] [23] (KI_disclaimer.tex [24]
+chapter A.
+
+Underfull \hbox (badness 10000) in paragraph at lines 15--15
+[]|\T1/ppl/m/n/12 (+20) Unterstützung bei Formulierungen; Generierung von
+
+Underfull \hbox (badness 10000) in paragraph at lines 15--15
+[]|\T1/ppl/m/n/12 (+20) Unterstützung bei Formulierungen; Generierung dieses
+) [25] (main.aux) )
+(see the transcript file for additional information)</home/david/.miktex/texmfs
+/install/fonts/type1/urw/courier/ucrr8a.pfb></home/david/.miktex/texmfs/install
+/fonts/type1/urw/helvetic/uhvb8a.pfb></home/david/.miktex/texmfs/install/fonts/
+type1/urw/palatino/uplb8a.pfb></home/david/.miktex/texmfs/install/fonts/type1/u
+rw/palatino/uplr8a.pfb></home/david/.miktex/texmfs/install/fonts/type1/urw/pala
+tino/uplri8a.pfb>
+Output written on main.pdf (25 pages, 523981 bytes).
+Transcript written on main.log.
