@@ -116,7 +116,7 @@ UEFI wurde als Nachfolger des BIOS konzipiert, um dessen architektonische Beschr
     \item \textbf{Run Time (RT) Phase:} Nach dem Laden des Betriebssystems verbleiben die UEFI Runtime Services im Speicher und stehen dem Betriebssystem zur Verfügung. Diese Dienste ermöglichen es dem Betriebssystem, auf Firmware-Funktionen zuzugreifen, wie z.B. das Ändern von Boot-Variablen oder das Abrufen von Systeminformationen \cite[vgl.][]{NIST:SP800-147}.
 \end{enumerate}
 
-Der gesamte UEFI-Prozess wird im 32-Bit- oder 64-Bit-Protected-Mode ausgeführt, was einen direkten Zugriff auf den gesamten Systemspeicher ermöglicht und eine modernere, C-basierte Entwicklungsumgebung bietet. Ein zentrales Sicherheitsmerkmal ist \textbf{Secure Boot}, das sicherstellt, dass nur kryptographisch signierte Bootloader und Betriebssystemkerne geladen werden können \cite{NIST:SP800-147}.
+Der gesamte UEFI-Prozess wird im 32-Bit- oder 64-Bit-Protected-Mode ausgeführt, was einen direkten Zugriff auf den gesamten Systemspeicher ermöglicht. Ein zentrales Sicherheitsmerkmal ist \textbf{Secure Boot}, das sicherstellt, dass nur kryptographisch signierte Bootloader und Betriebssystemkerne geladen werden können \cite{NIST:SP800-147}.
 
 \section{Detaillierte Gegenüberstellung und Analyse der Unterschiede}
 Die Unterschiede zwischen BIOS und UEFI sind fundamental und haben weitreichende Konsequenzen für Sicherheit, Flexibilität und Leistung.
@@ -133,13 +133,9 @@ Die Unterschiede zwischen BIOS und UEFI sind fundamental und haben weitreichende
         \addlinespace
         \textbf{CPU-Modus} & Hauptsächlich 16-Bit-Real-Mode mit 1-MB-Speicherlimit. & 32-Bit- oder 64-Bit-Protected-Mode mit vollem Zugriff auf den Systemspeicher. \\
         \addlinespace
-        \textbf{Programmiersprache} & Primär x86-Assembler. & Primär C, was die Entwicklung und Wartung vereinfacht. \\
-        \addlinespace
         \textbf{Boot-Mechanismus} & Master Boot Record (MBR) auf bootfähigen Medien. Anfällig für Boot-Sektor-Viren. & EFI-Applikationen, die von einer GUID Partition Table (GPT) verwalteten EFI System Partition (ESP) geladen werden. \\
         \addlinespace
         \textbf{Sicherheitsfunktionen} & Begrenzt, oft nur eine einfache Integritätsprüfung des BIOS-Codes durch den Boot Block. Kein Mechanismus zur Verifizierung des Bootloaders. & Integrierte Sicherheitsarchitektur, insbesondere \textbf{Secure Boot}, das die kryptographische Signatur von Bootloadern und Treibern überprüft und so das Laden von nicht autorisiertem Code verhindert. \\
-        \addlinespace
-        \textbf{Benutzeroberfläche} & Textbasiertes Setup-Programm mit reiner Tastaturbedienung. & Grafische Benutzeroberfläche mit Mausunterstützung, erweiterte Diagnose- und Konfigurationsmöglichkeiten. \\
         \addlinespace
         \textbf{Netzwerkfunktionen} & Abhängig von herstellerspezifischen Option ROMs (PXE). & Kann einen vollständigen, vom Betriebssystem unabhängigen Netzwerkstack (inkl. TCP/IP) nativ integrieren, was Fernwartung und -diagnose vor dem OS-Start ermöglicht. \\
         \bottomrule
@@ -152,9 +148,9 @@ Der bedeutendste Unterschied liegt im Sicherheitskonzept. Das traditionelle BIOS
 UEFI adressiert diese Schwachstellen proaktiv. Der Secure-Boot-Prozess etabliert eine "Chain of Trust" (Vertrauenskette). Die Firmware selbst enthält eine Datenbank mit öffentlichen Schlüsseln und Signaturen von vertrauenswürdigen Herstellern (z.B. Microsoft, Canonical). Jeder Bootloader und jeder Treiber muss mit einem korrespondierenden privaten Schlüssel signiert sein. Die UEFI-Firmware verifiziert diese Signatur vor der Ausführung. Jeder Versuch, einen unsignierten oder mit einer ungültigen Signatur versehenen Code zu laden, wird blockiert. Dies stellt einen robusten Schutz gegen Rootkits und andere Malware dar, die den Boot-Prozess kompromittieren wollen.
 
 \section{Fazit}
-Die Transition vom konventionellen BIOS zu UEFI markiert einen fundamentalen Fortschritt in der Evolution der PC-Architektur. Während das BIOS ein Relikt aus der 16-Bit-Ära mit erheblichen architektonischen und sicherheitstechnischen Limitierungen ist, bietet UEFI eine moderne, flexible und erweiterbare Firmware-Plattform.
+Die Transition vom konventionellen BIOS zu UEFI markiert einen Fortschritt in der Evolution der PC-Architektur. Während das BIOS ein Relikt aus der 16-Bit-Ära mit erheblichen architektonischen und sicherheitstechnischen Limitierungen ist, bietet UEFI eine moderne, flexible und erweiterbare Firmware-Plattform.
 
-Aus der Perspektive eines Security Architects ist die Einführung von UEFI und insbesondere von Secure Boot von entscheidender Bedeutung. Sie ermöglicht die Etablierung einer gesicherten Vertrauenskette vom Einschalten des Systems bis zum Start des Betriebssystems und schließt damit eine kritische Sicherheitslücke, die von fortgeschrittenen persistenten Bedrohungen (APTs) über Jahre ausgenutzt wurde. Die modulare Architektur und die standardisierten Schnittstellen von UEFI erleichtern zudem die Implementierung weiterer Sicherheitsfunktionen und die sichere Verwaltung der Plattform im gesamten Lebenszyklus.
+Aus der Sicherheitsperspektive ist die Einführung von UEFI und insbesondere von Secure Boot von entscheidender Bedeutung. Sie ermöglicht die Etablierung einer gesicherten Vertrauenskette vom Einschalten des Systems bis zum Start des Betriebssystems. Die modulare Architektur und die standardisierten Schnittstellen von UEFI erleichtern zudem die Implementierung weiterer Sicherheitsfunktionen und die sichere Verwaltung der Plattform im gesamten Lebenszyklus.
 
 \chapter{GRUB}
 \section{Einleitung}
@@ -181,20 +177,14 @@ Die Notwendigkeit eines mehrstufigen Ladevorgangs ergibt sich aus der fundamenta
 \captionof{figure}{Schematischer Ablauf des mehrstufigen GRUB-Ladevorgangs}
 \end{center}
 
-\subsection{Stage 1: Der Initialzünder}
-Dies ist der winzige Code, der direkt im MBR residiert. Seine einzige Aufgabe ist es, die nächste Stufe (Stage 1.5 oder direkt Stage 2) zu lokalisieren und zu laden. Stage 1 hat keine Kenntnis von Dateisystemstrukturen und verlässt sich auf eine hartkodierte Sektoradresse auf dem Datenträger.
+\subsection{Stage 1}
+Dies ist der Code, der direkt im MBR residiert. Seine einzige Aufgabe ist es, die nächste Stufe (Stage 1.5 oder direkt Stage 2) zu lokalisieren und zu laden. Stage 1 hat keine Kenntnis von Dateisystemstrukturen und verlässt sich auf eine hartkodierte Sektoradresse auf dem Datenträger.
 
-\subsection{Stage 1.5: Der Vermittler}
+\subsection{Stage 1.5}
 Diese optionale Stufe wird in dem oft ungenutzten Bereich zwischen dem MBR und der ersten Partition installiert. Ihr entscheidender Vorteil ist die Integration eines Dateisystem-Treibers (z.B. für ext4, FAT32). Dies ermöglicht es, Stage 2 über einen Dateipfad (z.B. `/boot/grub/stage2`) zu laden, was den Prozess wesentlich robuster macht als die Verwendung fester Sektoradressen.
 
 \subsection{Stage 2: Das Kontrollzentrum}
-Dies ist der eigentliche Bootloader mit vollem Funktionsumfang. Stage 2 ist verantwortlich für:
-\begin{itemize}
-    \item \textbf{Lesen der Konfiguration:} Die Datei `/boot/grub/menu.lst` (bei GRUB Legacy) oder `/boot/grub/grub.cfg` (bei GRUB 2) wird eingelesen.
-    \item \textbf{Anzeigen des Boot-Menüs:} Dem Benutzer wird eine Auswahl der konfigurierten Betriebssysteme präsentiert.
-    \item \textbf{Laden des Kernels:} Nach der Auswahl lädt GRUB den Betriebssystem-Kernel sowie eine eventuell benötigte initiale RAM-Disk (initrd) in den Speicher.
-    \item \textbf{Kontrollübergabe:} Schließlich wird die Ausführung an den geladenen Kernel übergeben, womit der Boot-Prozess von GRUB abgeschlossen ist.
-\end{itemize}
+Stage 2 ist der eigentliche Bootloader mit vollem Funktionsumfang. Er liest die Konfigurationsdatei (/boot/grub/menu.lst bei GRUB Legacy bzw. /boot/grub/grub.cfg bei GRUB 2) ein, stellt dem Benutzer ein Boot‑Menü zur Auswahl der verfügbaren Betriebssysteme bereit, lädt nach der Auswahl den Betriebssystemkernel sowie gegebenenfalls eine initiale RAM‑Disk (initrd) in den Arbeitsspeicher und übergibt anschließend die Kontrolle an den geladenen Kernel, womit die Aufgabe von GRUB abgeschlossen ist.
 
 \section{Fazit}
 Das mehrstufige Design von GRUB ist eine elegante technische Lösung für die historisch bedingten Platzbeschränkungen des MBR. Es ermöglicht, von einem minimalen Startpunkt aus einen hochflexiblen und leistungsfähigen Bootloader zu starten, der als unverzichtbares Bindeglied zwischen der Hardware-Initialisierung und dem Start moderner Betriebssysteme dient.
