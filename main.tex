@@ -154,10 +154,10 @@ Aus der Sicherheitsperspektive ist die Einführung von UEFI und insbesondere von
 
 \chapter{GRUB}
 \section{Einleitung}
-Der GRand Unified Bootloader (GRUB) ist ein Bootloader, der als Brücke zwischen der System-Firmware (BIOS/UEFI) und dem Betriebssystem fungiert. Nachdem die Firmware die grundlegende Hardware-Initialisierung abgeschlossen hat, übergibt sie die Kontrolle an GRUB. Dessen primäre Aufgabe ist es, den Kernel eines Betriebssystems in den Arbeitsspeicher zu laden und zu starten. Dieser Überblick fasst das grundlegende, mehrstufige Konzept von GRUB zusammen.
+Der GRand Unified Bootloader (GRUB) ist ein Bootloader, der als Brücke zwischen der System-Firmware (BIOS/UEFI) und dem Betriebssystem fungiert. Nachdem die Firmware die grundlegende Hardware-Initialisierung abgeschlossen hat, übergibt sie die Kontrolle an GRUB. Dessen primäre Aufgabe ist es, den Kernel eines Betriebssystems in den Arbeitsspeicher zu laden und zu starten. Dieser Überblick fasst das grundlegende, mehrstufige Konzept von GRUB zusammen. Neben Grub Legacy, das in diesem Kapitel beschrieben wird, existiert auch GRUB 2, welches eine modernisierte und erweiterte Version des ursprünglichen GRUB darstellt. GRUB 2 bietet verbesserte Funktionen, eine flexiblere Konfigurationsstruktur und eine erweiterte Unterstützung für verschiedene Dateisysteme und Betriebssysteme \cite[vgl.][]{Wiki:Grub}.
 
 \section{Das mehrstufige Ladekonzept}
-Die Notwendigkeit eines mehrstufigen Ladevorgangs ergibt sich aus der fundamentalen Beschränkung des Master Boot Record (MBR) auf eine Größe von 512 Bytes. Dieser Speicherplatz ist unzureichend für einen Bootloader, der komplexe Aufgaben wie das Interpretieren von Dateisystemen und das Bereitstellen einer interaktiven Benutzeroberfläche bewältigen muss. GRUB löst dieses Problem durch eine Kette von Ladeprogrammen, bei der jede "Stufe" (Stage) die nachfolgende, funktional mächtigere Stufe lädt.
+Die Notwendigkeit eines mehrstufigen Ladevorgangs ergibt sich aus der fundamentalen Beschränkung des Master Boot Record (MBR) auf eine Größe von 512 Bytes. Dieser Speicherplatz ist unzureichend für einen Bootloader, der komplexe Aufgaben wie das Interpretieren von Dateisystemen und das Bereitstellen einer interaktiven Benutzeroberfläche bewältigen muss. GRUB löst dieses Problem durch eine Kette von Ladeprogrammen, bei der jede "Stufe" (Stage) die nachfolgende, funktional mächtigere Stufe lädt \cite[vgl.][]{Wiki:Grub}.
 
 \begin{center}
 \begin{tikzpicture}[node distance=2cm]
@@ -178,13 +178,13 @@ Die Notwendigkeit eines mehrstufigen Ladevorgangs ergibt sich aus der fundamenta
 \end{center}
 
 \subsection{Stage 1}
-Dies ist der Code, der direkt im MBR residiert. Seine einzige Aufgabe ist es, die nächste Stufe (Stage 1.5 oder direkt Stage 2) zu lokalisieren und zu laden. Stage 1 hat keine Kenntnis von Dateisystemstrukturen und verlässt sich auf eine hartkodierte Sektoradresse auf dem Datenträger.
+Dies ist der Code, der direkt im MBR residiert. Seine einzige Aufgabe ist es, die nächste Stufe (Stage 1.5 oder direkt Stage 2) zu lokalisieren und zu laden. Stage 1 hat keine Kenntnis von Dateisystemstrukturen und verlässt sich auf eine hartkodierte Sektoradresse auf dem Datenträger \cite[vgl.][]{Wiki:Grub}.
 
 \subsection{Stage 1.5}
-Diese optionale Stufe wird in dem oft ungenutzten Bereich zwischen dem MBR und der ersten Partition installiert. Ihr entscheidender Vorteil ist die Integration eines Dateisystem-Treibers (z.B. für ext4, FAT32). Dies ermöglicht es, Stage 2 über einen Dateipfad (z.B. `/boot/grub/stage2`) zu laden, was den Prozess wesentlich robuster macht als die Verwendung fester Sektoradressen.
+Diese optionale Stufe wird in dem oft ungenutzten Bereich zwischen dem MBR und der ersten Partition installiert. Ihr entscheidender Vorteil ist die Integration eines Dateisystem-Treibers (z.B. für ext4, FAT32). Dies ermöglicht es, Stage 2 über einen Dateipfad (z.B. `/boot/grub/stage2`) zu laden, was den Prozess wesentlich robuster macht als die Verwendung fester Sektoradressen \cite[vgl.][]{Wiki:Grub}.
 
-\subsection{Stage 2: Das Kontrollzentrum}
-Stage 2 ist der eigentliche Bootloader mit vollem Funktionsumfang. Er liest die Konfigurationsdatei (/boot/grub/menu.lst bei GRUB Legacy bzw. /boot/grub/grub.cfg bei GRUB 2) ein, stellt dem Benutzer ein Boot‑Menü zur Auswahl der verfügbaren Betriebssysteme bereit, lädt nach der Auswahl den Betriebssystemkernel sowie gegebenenfalls eine initiale RAM‑Disk (initrd) in den Arbeitsspeicher und übergibt anschließend die Kontrolle an den geladenen Kernel, womit die Aufgabe von GRUB abgeschlossen ist.
+\subsection{Stage 2}
+Stage 2 ist der eigentliche Bootloader mit vollem Funktionsumfang. Er liest die Konfigurationsdatei (/boot/grub/menu.lst bei GRUB Legacy bzw. /boot/grub/grub.cfg bei GRUB 2) ein, stellt dem Benutzer ein Boot‑Menü zur Auswahl der verfügbaren Betriebssysteme bereit, lädt nach der Auswahl den Betriebssystemkernel sowie gegebenenfalls eine initiale RAM‑Disk (initrd) in den Arbeitsspeicher und übergibt anschließend die Kontrolle an den geladenen Kernel, womit die Aufgabe von GRUB abgeschlossen ist \cite[vgl.][]{Wiki:Grub}.
 
 \section{Fazit}
 Das mehrstufige Design von GRUB ist eine elegante technische Lösung für die historisch bedingten Platzbeschränkungen des MBR. Es ermöglicht, von einem minimalen Startpunkt aus einen hochflexiblen und leistungsfähigen Bootloader zu starten, der als unverzichtbares Bindeglied zwischen der Hardware-Initialisierung und dem Start moderner Betriebssysteme dient.
@@ -197,13 +197,13 @@ Das Kernprinzip von Secure Boot ist die Etablierung einer unveränderlichen Vert
 \begin{figure}
     \centering
     \includegraphics[width=1\linewidth]{SecureBootDatabases.png}
-    \caption{Datenbanken genutzt für sicheren Start}
+    \caption{Datenbanken genutzt für sicheren Start \cite[vgl. ][]{MS:SecureBoot}}
     \label{fig:placeholder}
 \end{figure}
 \begin{description}
     \item[Platform Key (PK)] Dies ist der oberste Schlüssel in der Hierarchie. Er etabliert die Vertrauensbeziehung zwischen dem Plattform-Eigentümer (typischerweise dem OEM) und der Firmware. Der zugehörige private Schlüssel (PK\textsubscript{priv}) wird vom OEM sicher verwahrt und dient ausschließlich zur Signierung von Aktualisierungen des Key Exchange Key (KEK).
 
-    \item[Key Exchange Key (KEK)] Diese Datenbank enthält die öffentlichen Schlüssel von Entitäten (z.B. Betriebssystemanbieter wie Microsoft), die berechtigt sind, die Signaturdatenbanken (`db` und `dbx`) zu modifizieren. Dies entkoppelt die Verwaltung der vertrauenswürdigen Software von der Plattform-Hoheit des OEMs.
+    \item[Key Exchange Key (KEK)] Diese Datenbank enthält die öffentlichen Schlüssel von Entitäten (z.B. Betriebssystemanbieter wie Microsoft), die berechtigt sind, die Signaturdatenbanken `db` und `dbx` zu modifizieren. Dies entkoppelt die Verwaltung der vertrauenswürdigen Software von der Plattform-Hoheit des OEMs.
 
     \item[Signature Database (db)] Dies ist die Positivliste (Allow List). Sie enthält eine Sammlung von kryptographischen Hashes und Zertifikaten, die vertrauenswürdige UEFI-Anwendungen, Betriebssystem-Bootloader und UEFI-Treiber repräsentieren. Jede Software, die im Boot-Prozess ausgeführt werden soll, muss entweder direkt in `db` gehasht sein oder mit einem Schlüssel signiert sein, dessen Zertifikat in `db` hinterlegt ist.
 
@@ -223,23 +223,16 @@ Der Boot-Vorgang unter Secure Boot folgt einem strengen, sequenziellen Validieru
 
     \item \textbf{Laden der nächsten Komponente:} Die Firmware versucht, die nächste Komponente in der Boot-Sequenz zu laden, typischerweise den Betriebssystem-Bootloader (z.B. den Windows Boot Manager von der EFI System Partition).
 
-    \item \textbf{Kryptographische Verifizierung:} Bevor die Kontrolle an den Bootloader übergeben wird, führt die Secure-Boot-Implementierung in der Firmware folgende Überprüfung durch:
-    \begin{itemize}
-        \item Der Hash der zu ladenden Binärdatei wird berechnet und mit den Einträgen in der \textbf{`dbx`-Datenbank} (Negativliste) verglichen. Bei einer Übereinstimmung wird der Boot-Vorgang sofort und unwiderruflich \textbf{abgebrochen}.
-        \item Ist der Hash nicht in `dbx` vorhanden, wird die digitale Signatur der Binärdatei extrahiert. Diese Signatur wird gegen die Zertifikate und Schlüssel in der \textbf{`db`-Datenbank} (Positivliste) verifiziert.
-    \end{itemize}
+    \item \textbf{Kryptographische Verifizierung:} Bevor die Kontrolle an den Bootloader übergeben wird, führt die Secure‑Boot‑Implementierung in der Firmware eine kryptographische Überprüfung durch: Zunächst wird der Hash der zu ladenden Binärdatei berechnet und mit den Einträgen der Negativliste `dbx` abgeglichen; bei Übereinstimmung wird der Boot‑Vorgang sofort und unwiderruflich abgebrochen. Findet sich kein Eintrag in `dbx`, so wird die digitale Signatur der Binärdatei extrahiert und gegen die in der Positivliste `db` hinterlegten Zertifikate und Schlüssel verifiziert.
 
     \item \textbf{Entscheidung und Kontrollübergabe:}
-    \begin{itemize}
-        \item \textbf{Erfolgreiche Verifizierung:} Wenn die Signatur gültig ist und einem vertrauenswürdigen Eintrag in `db` entspricht, wird die Komponente als sicher eingestuft. Die Firmware übergibt die Ausführungskontrolle an den Bootloader.
-        \item \textbf{Fehlgeschlagene Verifizierung:} Kann keine gültige Signatur gefunden werden, die einem Eintrag in `db` entspricht, wird die Komponente als nicht vertrauenswürdig eingestuft. Der Ladevorgang wird \textbf{blockiert} und der Boot-Prozess angehalten.
-    \end{itemize}
+    Wenn die Signatur gültig ist und einem Eintrag in \texttt{db} entspricht, wird die betreffende Komponente als vertrauenswürdig eingestuft und die Firmware übergibt die Ausführungskontrolle an den Bootloader. Kann hingegen keine gültige Signatur gefunden werden, die einem Eintrag in \texttt{db} entspricht, so wird die Komponente als nicht vertrauenswürdig betrachtet; der Ladevorgang wird in diesem Fall blockiert und der Boot‑Prozess angehalten.
 
     \item \textbf{Fortsetzung der Vertrauenskette:} Der nun validierte Bootloader setzt diesen Prozess fort. Er ist dafür verantwortlich, den Betriebssystemkernel zu laden und dessen Signatur auf die gleiche Weise zu überprüfen, bevor er die Kontrolle übergibt. Der Kernel wiederum validiert seine Treiber und kritischen Systemkomponenten. Dieser Prozess stellt sicher, dass die Vertrauenskette von der Hardware bis zum vollständig geladenen Betriebssystem lückenlos ist.
 \end{enumerate}
 
 \subsection{Fazit}
-Der UEFI Secure Boot Mechanismus transformiert den Systemstart von einem implizit vertrauenswürdigen in einen explizit und kryptographisch verifizierten Prozess. Durch die Implementierung einer hierarchischen Vertrauenskette, die im Hardware-Hersteller wurzelt, und die strikte Validierung jeder einzelnen Code-Komponente vor deren Ausführung, wird die Angriffsfläche für Malware, die auf die früheste Phase des Systemstarts abzielt, signifikant reduziert. Dies etabliert eine fundamentale Sicherheitsebene und gewährleistet die grundlegende Integrität der Plattform, bevor das Betriebssystem die Kontrolle übernimmt.
+Der UEFI Secure Boot verwandelt den Systemstart von einem implizit vertrauenswürdigen in einen kryptographisch verifizierten Prozess, indem eine hierarchische Vertrauenskette etabliert wird, die im Hardware‑Hersteller wurzelt. Durch die strikte Validierung jeder Codekomponente vor deren Ausführung wird die Angriffsfläche für frühphasige Malware deutlich reduziert und die Integrität der Plattform vor der Übergabe an das Betriebssystem sichergestellt.
 
 \chapter{Risiken und Schwachstellen im Secure Boot Mechanismus}
 Es gibt verschiedene Risiken und Schwachstellen im Zusammenhang mit dem Secure Boot Mechanismus, die von Angreifern ausgenutzt werden können, um die Integrität des Boot-Prozesses zu kompromittieren. Im Folgenden werden einige dieser Risiken anhand spezifischer relevanter CVE-Einträge analysiert. Besonders hervorzuheben ist die Boot Hole Schwachstelle im CVE-2020-10713, die eine kritische Sicherheitslücke im GRUB2-Bootloader darstellt.
@@ -284,7 +277,7 @@ Die Schwachstelle resultiert aus einer unsicheren Verarbeitung der NVRAM-Variabl
 \subsection{Ausnutzungsmechanismus}
 Der Angriff nutzt die kontrollierte Speicherschreiboperation, um die globale Variable \texttt{gSecurity2} auf Null zu setzen. Diese Variable enthält einen Zeiger auf das Security2 Architectural Protocol, das von der UEFI-Funktion \texttt{LoadImage} zur Verifizierung von Dateien und damit zur Durchsetzung von Secure Boot verwendet wird. Wenn \texttt{gSecurity2} auf Null gesetzt wird, ist Secure Boot effektiv deaktiviert und unsignierte UEFI-Module können ausgeführt werden \cite{BINARLY:CVE-2025-3052}.
 
-Der Proof-of-Concept-Angriff erfolgt in folgenden Schritten:
+Der Proof-of-Concept-Angriff erfolgt in folgenden Schritten \cite{BINARLY:CVE-2025-3052}:
 \begin{enumerate}
     \item \textbf{Vorbereitung (privilegierte OS-Shell):} Der Angreifer setzt die NVRAM-Variable \texttt{IhisiParamBuffer} auf die Adresse von \texttt{gSecurity2} minus 0x18 und konfiguriert den UEFI Boot Manager so, dass das verwundbare Modul zusammen mit einem unsignierten zweiten Modul (Second-Stage Payload) ausgeführt wird.
     \item \textbf{Nach dem Neustart:} Der UEFI Boot Manager führt zunächst das verwundbare Modul aus, welches durch die Speicherschreiboperation \texttt{gSecurity2} auf Null setzt.
@@ -292,7 +285,7 @@ Der Proof-of-Concept-Angriff erfolgt in folgenden Schritten:
 \end{enumerate}
 
 \subsection{Auswirkungen und Reichweite}
-Die Konsequenzen dieser Schwachstelle sind weitreichend. Sie ermöglicht es Angreifern, bösartige UEFI-Bootkits zu installieren, die bereits vor dem Start des Betriebssystems ausgeführt werden. Dadurch bleiben sie für herkömmliche Sicherheitsmechanismen unsichtbar. Besonders kritisch ist die Persistenz dieser Angriffe, da eine Kompromittierung auf Firmware-Ebene selbst eine Neuinstallation des Betriebssystems überdauert und nur schwer zu detektieren oder zu beseitigen ist. Die Angriffsfläche ist zudem enorm, da potenziell alle Geräte betroffen sind, die dem weit verbreiteten „Microsoft Corporation UEFI CA 2011"-Zertifikat vertrauen, welches weit verbreitet ist, da damit auch der shim Bootloader signiert ist\cite{BINARLY:CVE-2025-3052}.
+Die Konsequenzen dieser Schwachstelle sind weitreichend. Sie ermöglicht es Angreifern, bösartige UEFI-Bootkits zu installieren, die bereits vor dem Start des Betriebssystems ausgeführt werden. Dadurch bleiben sie für herkömmliche Sicherheitsmechanismen unsichtbar. Besonders kritisch ist die Persistenz dieser Angriffe, da eine Kompromittierung auf Firmware-Ebene selbst eine Neuinstallation des Betriebssystems überdauert und nur schwer zu detektieren oder zu beseitigen ist. Die Angriffsfläche ist zudem enorm, da potenziell alle Geräte betroffen sind, die dem weit verbreiteten „Microsoft Corporation UEFI CA 2011"-Zertifikat vertrauen, welches weit verbreitet ist, da damit auch der shim Bootloader signiert ist \cite{BINARLY:CVE-2025-3052}.
 
 \subsection{Gegenmaßnahmen}
 Zur Behebung der Schwachstelle müssen folgende Maßnahmen ergriffen werden \cite{BINARLY:CVE-2025-3052}:
