@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2025.11.30)  1 DEC 2025 11:29
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2025.11.30)  2 DEC 2025 11:07
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -669,14 +669,6 @@ Package: enumitem 2019/06/20 v3.9 Customized lists
 \enit@inbox=\box70
 \enit@count@id=\count346
 \enitdp@description=\count347
-) (/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlayer-scrpage.sty
-Package: scrlayer-scrpage 2023/07/07 v3.41 KOMA-Script package (end user interface for scrlayer)
- (/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlayer.sty
-Package: scrlayer 2023/07/07 v3.41 KOMA-Script package (defining layers and page styles)
-Package scrlayer Info: patching LaTeX kernel macro \pagestyle on input line 2183.
-)
-Package scrlayer-scrpage Info: Makeing stand-alone element `pagehead' from
-(scrlayer-scrpage)             alias to `pageheadfoot' on input line 1106.
 ) (/usr/share/texlive/texmf-dist/tex/latex/caption/caption.sty
 Package: caption 2023/08/05 v3.6o Customizing captions (AR)
  (/usr/share/texlive/texmf-dist/tex/latex/caption/caption3.sty
@@ -910,72 +902,81 @@ File: tikzlibraryarrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
  (/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.code.tex
 File: pgflibraryarrows.code.tex 2023-01-15 v3.1.10 (3.1.10)
 \arrowsize=\dimen317
-))
+)) (/usr/share/texlive/texmf-dist/tex/latex/tools/tabularx.sty
+Package: tabularx 2023/07/08 v2.11c `tabularx' package (DPC)
+\TX@col@width=\dimen318
+\TX@old@table=\dimen319
+\TX@old@col=\dimen320
+\TX@target=\dimen321
+\TX@delta=\dimen322
+\TX@cols=\count371
+\TX@ftn=\toks60
+)
 Package hyperref Info: Option `colorlinks' set `true' on input line 34.
  (/usr/share/texlive/texmf-dist/tex/latex/natbib/natbib.sty
 Package: natbib 2010/09/13 8.31b (PWD, AO)
 \bibhang=\skip87
 \bibsep=\skip88
 LaTeX Info: Redefining \cite on input line 694.
-\c@NAT@ctr=\count371
+\c@NAT@ctr=\count372
 )
 Package csquotes Info: Checking for multilingual support...
 Package csquotes Info: ... found 'babel' package.
-LaTeX Font Info:    Trying to load font information for T1+ppl on input line 60.
+LaTeX Font Info:    Trying to load font information for T1+ppl on input line 53.
  (/usr/share/texlive/texmf-dist/tex/latex/psnfss/t1ppl.fd
 File: t1ppl.fd 2001/06/04 font definitions for T1/ppl.
 ) (/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
-\l__color_backend_stack_int=\count372
+\l__color_backend_stack_int=\count373
 \l__pdf_internal_box=\box82
 ) (./main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 60.
-LaTeX Font Info:    ... okay on input line 60.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 60.
-LaTeX Font Info:    ... okay on input line 60.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 60.
-LaTeX Font Info:    ... okay on input line 60.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 60.
-LaTeX Font Info:    ... okay on input line 60.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 60.
-LaTeX Font Info:    ... okay on input line 60.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 60.
-LaTeX Font Info:    ... okay on input line 60.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 60.
-LaTeX Font Info:    ... okay on input line 60.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 60.
-LaTeX Font Info:    ... okay on input line 60.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 60.
-LaTeX Font Info:    ... okay on input line 60.
-Package scrbase Info: activating ngerman \abstractname on input line 60.
-Package scrbase Info: activating ngerman \partname on input line 60.
-Package scrbase Info: activating ngerman \chaptername on input line 60.
-Package scrbase Info: activating ngerman \appendixname on input line 60.
-Package scrbase Info: activating ngerman \figurename on input line 60.
-Package scrbase Info: activating ngerman \tablename on input line 60.
-Package scrbase Info: activating ngerman \contentsname on input line 60.
-Package scrbase Info: activating ngerman \listfigurename on input line 60.
-Package scrbase Info: activating ngerman \listtablename on input line 60.
-Package scrbase Info: activating ngerman \bibname on input line 60.
-Package scrbase Info: activating ngerman \indexname on input line 60.
-LaTeX Info: Redefining \microtypecontext on input line 60.
-Package microtype Info: Applying patch `item' on input line 60.
-Package microtype Info: Applying patch `toc' on input line 60.
-Package microtype Info: Applying patch `eqnum' on input line 60.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 53.
+LaTeX Font Info:    ... okay on input line 53.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 53.
+LaTeX Font Info:    ... okay on input line 53.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 53.
+LaTeX Font Info:    ... okay on input line 53.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 53.
+LaTeX Font Info:    ... okay on input line 53.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 53.
+LaTeX Font Info:    ... okay on input line 53.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 53.
+LaTeX Font Info:    ... okay on input line 53.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 53.
+LaTeX Font Info:    ... okay on input line 53.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 53.
+LaTeX Font Info:    ... okay on input line 53.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 53.
+LaTeX Font Info:    ... okay on input line 53.
+Package scrbase Info: activating ngerman \abstractname on input line 53.
+Package scrbase Info: activating ngerman \partname on input line 53.
+Package scrbase Info: activating ngerman \chaptername on input line 53.
+Package scrbase Info: activating ngerman \appendixname on input line 53.
+Package scrbase Info: activating ngerman \figurename on input line 53.
+Package scrbase Info: activating ngerman \tablename on input line 53.
+Package scrbase Info: activating ngerman \contentsname on input line 53.
+Package scrbase Info: activating ngerman \listfigurename on input line 53.
+Package scrbase Info: activating ngerman \listtablename on input line 53.
+Package scrbase Info: activating ngerman \bibname on input line 53.
+Package scrbase Info: activating ngerman \indexname on input line 53.
+LaTeX Info: Redefining \microtypecontext on input line 53.
+Package microtype Info: Applying patch `item' on input line 53.
+Package microtype Info: Applying patch `toc' on input line 53.
+Package microtype Info: Applying patch `eqnum' on input line 53.
 
 
-Package microtype Warning: Unable to apply patch `footnote' on input line 60.
+Package microtype Warning: Unable to apply patch `footnote' on input line 53.
 
-Package microtype Info: Applying patch `verbatim' on input line 60.
+Package microtype Info: Applying patch `verbatim' on input line 53.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
 Package microtype Info: Automatic font expansion enabled (level 2),
 (microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
 Package microtype Info: Using default expansion set `alltext-nott'.
-LaTeX Info: Redefining \showhyphens on input line 60.
+LaTeX Info: Redefining \showhyphens on input line 53.
 Package microtype Info: No adjustment of tracking.
 Package microtype Info: No adjustment of interword spacing.
 Package microtype Info: No adjustment of character kerning.
@@ -983,17 +984,17 @@ Package microtype Info: No adjustment of character kerning.
 File: mt-ppl.cfg 2005/11/16 v1.6 microtype config. file: Palatino (RS)
 ) (/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
-\scratchcounter=\count373
-\scratchdimen=\dimen318
+\scratchcounter=\count374
+\scratchdimen=\dimen323
 \scratchbox=\box83
-\nofMPsegments=\count374
-\nofMParguments=\count375
-\everyMPshowfont=\toks60
-\MPscratchCnt=\count376
-\MPscratchDim=\dimen319
-\MPnumerator=\count377
-\makeMPintoPDFobject=\count378
-\everyMPtoPDFconversion=\toks61
+\nofMPsegments=\count375
+\nofMParguments=\count376
+\everyMPshowfont=\toks61
+\MPscratchCnt=\count377
+\MPscratchDim=\dimen324
+\MPnumerator=\count378
+\makeMPintoPDFobject=\count379
+\everyMPtoPDFconversion=\toks62
 ) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
  (/usr/share/texlive/texmf-dist/tex/latex/grfext/grfext.sty
@@ -1006,8 +1007,8 @@ Package grfext Info: Graphics extension search list:
  (/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 ))
-Package hyperref Info: Link coloring ON on input line 60.
-\c@lstlisting=\count379
+Package hyperref Info: Link coloring ON on input line 53.
+\c@lstlisting=\count380
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -1056,7 +1057,7 @@ Package pdftex.def Info: images/dhbw.png  used on input line 3.
 
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf-dist/fonts/enc/dvips/base/8r.enc} <./images/dhbw.png>])
-LaTeX Font Info:    Trying to load font information for T1+phv on input line 65.
+LaTeX Font Info:    Trying to load font information for T1+phv on input line 59.
  (/usr/share/texlive/texmf-dist/tex/latex/psnfss/t1phv.fd
 File: t1phv.fd 2020/03/25 scalable font definitions for T1/phv.
 )
@@ -1064,7 +1065,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `phv' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-Package tocbasic Info: character protrusion at toc deactivated on input line 65.
+Package tocbasic Info: character protrusion at toc deactivated on input line 59.
  (./main.toc (/usr/share/texlive/texmf-dist/tex/latex/microtype/mt-cmr.cfg
 File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman (RS)
 ))
@@ -1072,6 +1073,36 @@ File: mt-cmr.cfg 2013/05/19 v2.2 microtype config. file: Computer Modern Roman (
 \openout5 = `main.toc'.
 
  [2
+
+]
+Package tocbasic Info: character protrusion at lof deactivated on input line 61.
+ (./main.lof
+
+Package xcolor Warning: Incompatible color definition on input line 3.
+
+
+Package xcolor Warning: Incompatible color definition on input line 4.
+
+
+Package xcolor Warning: Incompatible color definition on input line 8.
+
+
+Package xcolor Warning: Incompatible color definition on input line 9.
+
+)
+\tf@lof=\write6
+\openout6 = `main.lof'.
+
+ [3
+
+
+]
+Package tocbasic Info: character protrusion at lot deactivated on input line 62.
+ (./main.lot)
+\tf@lot=\write7
+\openout7 = `main.lot'.
+
+ [4
 
 ]
 chapter 1.
@@ -1090,205 +1121,263 @@ Class scrreprt Warning: \float@addtolists detected!
 (scrreprt)              a package that still implements the
 (scrreprt)              deprecated \float@addtolist interface.
 
-<ConventionalBios.png, id=83, 468.75125pt x 370.38374pt>
+<ConventionalBios.png, id=111, 468.75125pt x 370.38374pt>
 File: ConventionalBios.png Graphic file (type png)
 <use ConventionalBios.png>
-Package pdftex.def Info: ConventionalBios.png  used on input line 79.
+Package pdftex.def Info: ConventionalBios.png  used on input line 73.
 (pdftex.def)             Requested size: 455.24411pt x 359.70695pt.
 
-Package xcolor Warning: Incompatible color definition on input line 80.
+Package xcolor Warning: Incompatible color definition on input line 74.
 
 
-Package xcolor Warning: Incompatible color definition on input line 80.
+Package xcolor Warning: Incompatible color definition on input line 74.
 
-[3
+[5
+
+]
+
+Package xcolor Warning: Incompatible color definition on input line 79.
 
 
-] [4 <./ConventionalBios.png>]
+Package xcolor Warning: Incompatible color definition on input line 81.
 
-Package xcolor Warning: Incompatible color definition on input line 96.
 
-<UEFI.png, id=103, 712.16063pt x 589.4522pt>
+Package xcolor Warning: Incompatible color definition on input line 84.
+
+[6 <./ConventionalBios.png>]
+
+Package xcolor Warning: Incompatible color definition on input line 86.
+
+
+Package xcolor Warning: Incompatible color definition on input line 88.
+
+
+Package xcolor Warning: Incompatible color definition on input line 91.
+
+<UEFI.png, id=133, 712.16063pt x 589.4522pt>
 File: UEFI.png Graphic file (type png)
 <use UEFI.png>
-Package pdftex.def Info: UEFI.png  used on input line 102.
+Package pdftex.def Info: UEFI.png  used on input line 97.
 (pdftex.def)             Requested size: 455.24411pt x 376.7984pt.
 
-Package xcolor Warning: Incompatible color definition on input line 103.
+Package xcolor Warning: Incompatible color definition on input line 98.
 
 
-Package xcolor Warning: Incompatible color definition on input line 103.
+Package xcolor Warning: Incompatible color definition on input line 98.
 
 
-Overfull \hbox (9.52472pt too wide) in paragraph at lines 99--105
+Overfull \hbox (9.52472pt too wide) in paragraph at lines 94--100
 \T1/ppl/m/n/12 (-20) UEFI wurde als Nach-fol-ger des BIOS konzip-iert, um dessen ar-chitek-tonis-che Beschränkun-
  []
 
-[5] [6 <./UEFI.png>]
+[7]
 
-Package xcolor Warning: Incompatible color definition on input line 118.
+Package xcolor Warning: Incompatible color definition on input line 102.
 
 
-Underfull \hbox (badness 6220) in paragraph at lines 131--132
+Package xcolor Warning: Incompatible color definition on input line 104.
+
+
+Package xcolor Warning: Incompatible color definition on input line 106.
+
+
+Package xcolor Warning: Incompatible color definition on input line 108.
+
+[8 <./UEFI.png>]
+
+Package xcolor Warning: Incompatible color definition on input line 110.
+
+
+Package xcolor Warning: Incompatible color definition on input line 113.
+
+
+Underfull \hbox (badness 6220) in paragraph at lines 126--127
 \T1/ppl/m/n/12 (+20) klare Tren-nung in Phasen
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 133--133
+Underfull \hbox (badness 10000) in paragraph at lines 128--128
 []|\T1/ppl/m/n/12 (+20) Hauptsächlich 16-Bit-Real-
  []
 
 
-Underfull \hbox (badness 3291) in paragraph at lines 137--138
+Underfull \hbox (badness 3291) in paragraph at lines 130--131
 []|\T1/ppl/m/n/12 (+20) EFI-Applikationen, die von
  []
 
 
-Underfull \hbox (badness 1997) in paragraph at lines 137--138
+Underfull \hbox (badness 1997) in paragraph at lines 130--131
 \T1/ppl/m/n/12 (+20) ein-er GUID Par-ti-tion Ta-ble
  []
 
 
-Overfull \hbox (7.02222pt too wide) in paragraph at lines 139--139
+Overfull \hbox (7.02222pt too wide) in paragraph at lines 132--132
 []|\T1/ppl/b/n/12 (-20) Sicherheitsfunktionen| 
  []
 
 
-Underfull \hbox (badness 1009) in paragraph at lines 139--140
+Underfull \hbox (badness 1009) in paragraph at lines 132--133
 \T1/ppl/m/n/12 (+20) natur von Boot-load-ern und
  []
 
 
-Underfull \hbox (badness 3612) in paragraph at lines 141--142
-\T1/ppl/m/n/12 (+20) mit Mausun-ter-stützung, er-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 143--144
+Underfull \hbox (badness 10000) in paragraph at lines 134--135
 []|\T1/ppl/m/n/12 (+20) Kann einen voll-ständi-gen,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 143--144
+Underfull \hbox (badness 10000) in paragraph at lines 134--135
 \T1/ppl/m/n/12 (+20) vom Be-trieb-ssys-tem un-ab-
  []
 
 
-Overfull \hbox (37.24333pt too wide) in paragraph at lines 127--146
+Overfull \hbox (37.24333pt too wide) in paragraph at lines 122--137
  [][] 
  []
 
-[7]
-Overfull \vbox (19.07272pt too high) has occurred while \output is active []
-
- [8] [9]
+[9] [10] [11]
 chapter 2.
 
+Package xcolor Warning: Incompatible color definition on input line 150.
+
+
+Package xcolor Warning: Incompatible color definition on input line 153.
+
+
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 180.
+(caption)                particular \caption on input line 170.
 See the caption package documentation for explanation.
 
-[10
+[12
 
 ]
-LaTeX Font Info:    Trying to load font information for TS1+ppl on input line 192.
- (/usr/share/texlive/texmf-dist/tex/latex/psnfss/ts1ppl.fd
-File: ts1ppl.fd 2001/06/04 font definitions for TS1/ppl.
-) [11] [12]
+
+Package xcolor Warning: Incompatible color definition on input line 174.
+
+
+Package xcolor Warning: Incompatible color definition on input line 177.
+
+
+Package xcolor Warning: Incompatible color definition on input line 180.
+
+[13] [14]
 chapter 3.
 
-Overfull \hbox (18.5545pt too wide) in paragraph at lines 202--203
+Overfull \hbox (18.5545pt too wide) in paragraph at lines 186--187
 \T1/ppl/m/n/12 (-20) Um sicherzustellen, dass während des Startvor-gangs eines Com-put-ers nur ver-trauenswürdi-
  []
 
-<SecureBootDatabases.png, id=152, 812.28468pt x 448.67625pt>
+<SecureBootDatabases.png, id=191, 812.28468pt x 448.67625pt>
 File: SecureBootDatabases.png Graphic file (type png)
 <use SecureBootDatabases.png>
-Package pdftex.def Info: SecureBootDatabases.png  used on input line 208.
+Package pdftex.def Info: SecureBootDatabases.png  used on input line 191.
 (pdftex.def)             Requested size: 455.24411pt x 251.45552pt.
 
-Overfull \hbox (12.24846pt too wide) in paragraph at lines 205--213
+Package xcolor Warning: Incompatible color definition on input line 192.
+
+
+Package xcolor Warning: Incompatible color definition on input line 192.
+
+
+Overfull \hbox (12.24846pt too wide) in paragraph at lines 188--196
 \T1/ppl/m/n/12 (-20) Schlüssel-Datenbanken re-al-isiert, die im nicht-flüchtigen Spe-ich-er (NVRAM) der Firmware
  []
 
-[13
+[15
 
 ]
-<MSSecureBoot.png, id=158, 919.18407pt x 635.37375pt>
+<MSSecureBoot.png, id=198, 919.18407pt x 635.37375pt>
 File: MSSecureBoot.png Graphic file (type png)
 <use MSSecureBoot.png>
-Package pdftex.def Info: MSSecureBoot.png  used on input line 226.
+Package pdftex.def Info: MSSecureBoot.png  used on input line 209.
 (pdftex.def)             Requested size: 455.24411pt x 314.68063pt.
 
 
-Package xcolor Warning: Incompatible color definition on input line 227.
+Package xcolor Warning: Incompatible color definition on input line 210.
 
 
-Package xcolor Warning: Incompatible color definition on input line 227.
+Package xcolor Warning: Incompatible color definition on input line 210.
 
 
-Overfull \hbox (24.29503pt too wide) in paragraph at lines 223--231
+Overfull \hbox (24.29503pt too wide) in paragraph at lines 206--214
 \T1/ppl/m/n/12 (-20) Der Boot-Vorgang unter Se-cure Boot fol-gt einem stren-gen, se-quen-ziellen Va-li-dierungsprozess,
  []
 
 
-Overfull \hbox (1.64438pt too wide) in paragraph at lines 233--234
+Overfull \hbox (1.64438pt too wide) in paragraph at lines 216--217
 \T1/ppl/m/n/12 (-20) nente in der Boot-Sequenz zu laden, typ-is-cher-weise den Betriebssystem-Bootloader
  []
 
-[14 <./SecureBootDatabases.png>]
-Overfull \hbox (2.5082pt too wide) in paragraph at lines 235--237
+
+Overfull \hbox (2.5082pt too wide) in paragraph at lines 218--219
 []\T1/ppl/b/n/12 (-20) Kryptographische Ver-i-fizierung: \T1/ppl/m/n/12 (-20) Bevor die Kon-trolle an den Boot-load-er übergeben
  []
 
-[15 <./MSSecureBoot.png>] [16]
-chapter 4.
-
-Package xcolor Warning: Incompatible color definition on input line 256.
-
-[17
-
-]
-
-Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 278.
-See the caption package documentation for explanation.
-
-[18]
-
-Package xcolor Warning: Incompatible color definition on input line 286.
-
-LaTeX Font Info:    Trying to load font information for T1+pcr on input line 289.
-(/usr/share/texlive/texmf-dist/tex/latex/psnfss/t1pcr.fd
+[16 <./SecureBootDatabases.png>]
+LaTeX Font Info:    Trying to load font information for T1+pcr on input line 221.
+ (/usr/share/texlive/texmf-dist/tex/latex/psnfss/t1pcr.fd
 File: t1pcr.fd 2001/06/04 font definitions for T1/pcr.
 )
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `pcr' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
+ [17 <./MSSecureBoot.png>] [18]
+chapter 4.
+
+Package xcolor Warning: Incompatible color definition on input line 232.
+
+[19
+
+]
+
+Package caption Warning: The option `hypcap=true' will be ignored for this
+(caption)                particular \caption on input line 254.
+See the caption package documentation for explanation.
+
+[20]
+
+Package xcolor Warning: Incompatible color definition on input line 262.
 
 
-Package xcolor Warning: Incompatible color definition on input line 289.
+Package xcolor Warning: Incompatible color definition on input line 265.
 
 
-Package xcolor Warning: Incompatible color definition on input line 291.
+Package xcolor Warning: Incompatible color definition on input line 267.
 
 
-Package xcolor Warning: Incompatible color definition on input line 294.
-
-[19]
-
-Package xcolor Warning: Incompatible color definition on input line 304.
+Package xcolor Warning: Incompatible color definition on input line 270.
 
 
-Package xcolor Warning: Incompatible color definition on input line 307.
+Package xcolor Warning: Incompatible color definition on input line 272.
 
-[20] (./main.bbl [21]
+[21]
+
+Package xcolor Warning: Incompatible color definition on input line 280.
+
+
+Package xcolor Warning: Incompatible color definition on input line 283.
+
+[22] (./main.bbl [23]
 Underfull \hbox (badness 10000) in paragraph at lines 14--17
 \T1/pcr/m/n/12 com / de-[]de / windows-[]hardware / design / device-[]experiences /
  []
 
-) [22
+) (./KI_disclaimer.tex [24
+
+]
+chapter A.
+
+Underfull \hbox (badness 10000) in paragraph at lines 15--15
+[]|\T1/ppl/m/n/12 (+20) Unterstützung bei For-mulierun-gen; Gener-ierung von
+ []
+
+
+Underfull \hbox (badness 1253) in paragraph at lines 15--15
+[]|\T1/ppl/m/n/12 (+20) Unterstützung bei For-mulierun-gen; Gener-ierung dieses Dis-
+ []
+
+) [25
 
 ] (./main.aux)
  ***********
@@ -1297,18 +1386,18 @@ L3 programming layer <2024-01-22>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 41101 strings out of 476182
- 802524 string characters out of 5795594
- 1939975 words of memory out of 5000000
- 62115 multiletter control sequences out of 15000+600000
- 597568 words of font info for 234 fonts, out of 8000000 for 9000
+ 39764 strings out of 476182
+ 754858 string characters out of 5795594
+ 1934975 words of memory out of 5000000
+ 60804 multiletter control sequences out of 15000+600000
+ 594284 words of font info for 212 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
- 108i,20n,117p,10926b,886s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texlive/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb>
-Output written on main.pdf (22 pages, 477886 bytes).
+ 108i,11n,117p,10926b,889s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texlive/texmf-dist/fonts/type1/urw/courier/ucrr8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/helvetic/uhvb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplb8a.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/palatino/uplr8a.pfb>
+Output written on main.pdf (25 pages, 465584 bytes).
 PDF statistics:
- 370 PDF objects out of 1000 (max. 8388607)
- 319 compressed objects within 4 object streams
- 87 named destinations out of 1000 (max. 500000)
- 53518 words of extra memory for PDF output out of 61914 (max. 10000000)
+ 406 PDF objects out of 1000 (max. 8388607)
+ 353 compressed objects within 4 object streams
+ 93 named destinations out of 1000 (max. 500000)
+ 45310 words of extra memory for PDF output out of 51595 (max. 10000000)
 

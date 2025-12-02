@@ -25,10 +25,10 @@
 \geometry{a4paper, left=2.5cm, right=2.5cm, top=2.5cm, bottom=2.5cm, headheight=18pt}
 \usepackage{booktabs} % For professional looking tables
 \usepackage{enumitem} % For custom lists
-\usepackage{scrlayer-scrpage} % KOMA-Script compatible header/footer
 \usepackage{caption} % For better caption control
 \usepackage{tikz} % For diagrams
 \usetikzlibrary{shapes.geometric, arrows}
+\usepackage{tabularx} % For tables with adjustable-width columns
 
 % Configure hyperref colors (hyperref already loaded in header.tex)
 \hypersetup{colorlinks=true, urlcolor=blue, linkcolor=black}
@@ -38,9 +38,8 @@
 \bibliographystyle{plainnat}
 
 %========= Document Information =========
-\title{\vspace{-2cm}\hrule\vspace{0.5cm}\bfseries\huge \\
-\large Eine wissenschaftliche Abhandlung auf Basis der NIST Special Publication 800-147\vspace{0.5cm}\hrule}
-\author{Security Architect}
+\title{Aufgabe 19: UEFI und Boot Holes}
+\author{David Seitz}
 \date{\today}
 
 %========= TikZ Style for Diagram =========
@@ -50,23 +49,18 @@
 \tikzstyle{end} = [ellipse, rounded corners, minimum width=3cm, minimum height=1cm,text centered, draw=black, fill=green!30]
 \tikzstyle{arrow} = [thick,->,>=stealth]
 
-%========= Header and Footer Setup (KOMA-Script compatible) =========
-\pagestyle{scrheadings}
-\clearpairofpagestyles
-\ihead{Sichere Unternehmensnetzwerke - Aufgabe 19}
-\cfoot{\pagemark}
-
 %========= Document Body =========
 \begin{document}
+
 \begin{spacing}{1}
 	\input{deckblatt}
 \end{spacing}
 
 \tableofcontents
 \clearpage
-
+\listoffigures
+\listoftables
 \chapter{BIOS und UEFI}
-\section{Einleitung}
 Die Firmware eines Computersystems, traditionell als Basic Input/Output System (BIOS) oder modern als Unified Extensible Firmware Interface (UEFI) implementiert, bildet das Fundament für den Start eines Betriebssystems. Sie ist die erste Software, die nach dem Einschalten des Systems ausgeführt wird, und ist somit für die Initialisierung der gesamten Hardwareplattform verantwortlich. Aufgrund dieser privilegierten Position stellt die Firmware ein äußerst attraktives Ziel für Angreifer dar. Eine Kompromittierung auf dieser Ebene kann die Integrität des gesamten Systems untergraben, da sich bösartiger Code außerhalb der Sicht- und Kontrollmechanismen des Betriebssystems einnisten kann.
 
 Dieses Kapitel liefert eine detaillierte, wissenschaftliche Analyse und einen Vergleich der beiden Boot-Prozesse, basierend auf den Erkenntnissen und Richtlinien der NIST Special Publication 800-147, "BIOS Protection Guidelines". Ziel ist es, ein tiefgehendes Verständnis für die Funktionsweise, die architektonischen Unterschiede und insbesondere die sicherheitstechnischen Implikationen beider Ansätze zu schaffen.
@@ -289,10 +283,12 @@ Die Konsequenzen dieser Schwachstelle sind weitreichend. Sie ermöglicht es Angr
 Zur Behebung der Schwachstelle müssen folgende Maßnahmen ergriffen werden \cite{BINARLY:CVE-2025-3052}:
 \begin{enumerate}
     \item \textbf{Aktualisierung der dbx-Datenbank:} Der Authenticode-Hash des verwundbaren Moduls muss in die Forbidden Signature Database (dbx) aufgenommen werden, um dessen Ausführung zu blockieren.
-    \item \textbf{Entfernung des verwundbaren Codes:} Der Entwickler des Moduls (vermutlich DT Research, Inc.) muss den unsicheren Code entfernen, da dies die einzige zuverlässige Methode ist, die Ausnutzung vollständig zu verhindern.
+    \item \textbf{Entfernung des verwundbaren Codes:} Der Entwickler des Moduls muss den unsicheren Code entfernen, da dies die einzige zuverlässige Methode ist, die Ausnutzung vollständig zu verhindern.
 \end{enumerate}
 \section{Fazit}
 Die analysierten Schwachstellen CVE-2020-10713 (Boot Hole) und CVE-2025-3052 verdeutlichen die kritischen Risiken, die trotz der Implementierung von Secure Boot bestehen bleiben. Beide Schwachstellen zeigen, dass selbst mit einem robusten Sicherheitsmechanismus wie Secure Boot, Fehler in der Implementierung und unzureichende Validierung von Eingaben zu erheblichen Sicherheitslücken führen können. Insbesondere die Boot Hole-Schwachstelle im GRUB2-Bootloader demonstriert, wie ein Angreifer durch die Manipulation der Konfigurationsdatei die Integrität des gesamten Boot-Prozesses kompromittieren kann. Allerdings ist der Secure Boot Mechanismus an sich nicht fehlerhaft, sondern die Implementierung und Handhabung durch Drittanbieter-Software stellt das eigentliche Risiko dar. Diese Schwachstellen unterstreichen die Notwendigkeit kontinuierlicher Sicherheitsüberprüfungen, regelmäßiger Updates und der Implementierung von Best Practices in der Softwareentwicklung, um die Integrität des Boot-Prozesses zu gewährleisten und die Systeme vor potenziellen Angriffen zu schützen. Zudem sollte die Chain of Trust regelmäßig überprüft und aktualisiert werden, um sicherzustellen, dass nur vertrauenswürdige Softwarekomponenten ausgeführt werden können.
 
 \bibliography{Citations}
+
+\input{KI_disclaimer}
 \end{document}

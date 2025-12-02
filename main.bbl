@@ -1,4 +1,4 @@
-\begin{thebibliography}{5}
+\begin{thebibliography}{6}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -29,5 +29,10 @@ NIST.
 NIST.
 \newblock Cve-2025-3052, 2025{\natexlab{b}}.
 \newblock URL \url{https://nvd.nist.gov/vuln/detail/CVE-2025-3052}.
+
+\bibitem[Wikipedia()]{Wiki:Grub}
+Wikipedia.
+\newblock Grub (bootloader).
+\newblock URL \url{https://de.wikipedia.org/wiki/Grand_Unified_Bootloader}.
 
 \end{thebibliography}
